@@ -2,36 +2,23 @@ import { useState } from 'react';
 import { container, Heading, image, Modal, section } from './Shared';
 
 const gallery = [
-    [
-        'Gourmet Burgers',
-        'Our award-winning smash burgers, hand-crafted with 100% premium beef, aged cheddar and house-made sauces.',
-    ],
-    [
-        'Wood-Fired Pizza',
-        'Authentic Neapolitan-style pizzas fired in our wood-burning stone oven for the perfect char.',
-    ],
-    [
-        'Crispy Fried Chicken',
-        'Double-brined, hand-battered chicken fried to golden perfection using our 15-spice secret blend.',
-    ],
-    [
-        'Sweet Desserts',
-        'Handcrafted desserts - from molten lava cakes to artisan ice cream sundaes and seasonal pastries.',
-    ],
-    [
-        'Fresh Wraps & Rolls',
-        'Loaded fresh wraps packed with grilled proteins, crunchy vegetables and our house-made sauces.',
-    ],
+    ['Burger', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
+    ['Pizza', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
+    ['Ayam goreng', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
+    ['Hidangan penutup', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
+    ['Wrap', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
 ];
 
 export default function Gallery() {
     const [index, setIndex] = useState(null);
     return (
-        <section id="gallery" className={`${section} bg-[#f9f5f0] dark:bg-[#202328]`}>
+        <section id="gallery" className={`${section} bg-cafe-surface dark:bg-cafe-dark-surface`}>
             <div className={container}>
-                <Heading eyebrow="Food Showcase">
-                    Let's See Our{' '}
-                    <span className="text-[#e8281a] dark:text-[#ff887b]">Fast Food</span>
+                <Heading
+                    eyebrow="Galeri"
+                    description="Foto berikut masih berupa ilustrasi bawaan template dan belum merupakan foto Djakarta Cafe."
+                >
+                    Cerita dalam gambar
                 </Heading>
                 <div className="grid auto-rows-[180px] grid-cols-2 gap-[13px] md:grid-cols-3 md:grid-rows-[repeat(2,215px)]">
                     {gallery.map(([title], i) => (
@@ -47,7 +34,7 @@ export default function Gallery() {
                                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.08]"
                             />
                             <span className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-transparent to-transparent p-[18px] text-left text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                                <i className="fas fa-expand-alt mr-2 text-[#f6a623]" />
+                                <i className="fas fa-expand-alt mr-2 text-cafe-tan" />
                                 {title}
                             </span>
                         </button>
@@ -76,16 +63,16 @@ export default function Gallery() {
                                     onClick={() =>
                                         setIndex((index + gallery.length - 1) % gallery.length)
                                     }
-                                    className="rounded-full border border-white/20 bg-white/10 px-5 py-[7px] text-[0.83rem] hover:bg-[#e8281a]"
+                                    className="rounded-full border border-white/20 bg-white/10 px-5 py-[7px] text-[0.83rem] hover:bg-cafe-secondary"
                                 >
-                                    ← Prev
+                                    ← Sebelumnya
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setIndex((index + 1) % gallery.length)}
-                                    className="rounded-full border border-white/20 bg-white/10 px-5 py-[7px] text-[0.83rem] hover:bg-[#e8281a]"
+                                    className="rounded-full border border-white/20 bg-white/10 px-5 py-[7px] text-[0.83rem] hover:bg-cafe-secondary"
                                 >
-                                    Next →
+                                    Berikutnya →
                                 </button>
                             </div>
                         </div>

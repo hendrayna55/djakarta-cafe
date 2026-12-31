@@ -18,7 +18,7 @@ export default function AuthPageLayout({ title, header = '', description, childr
             <Head title={title}>
                 <link rel="icon" type="image/png" href={`/website-resource/backend/images/logo/${logo_aplikasi}`} />
             </Head>
-            <div className="min-h-screen bg-slate-50 font-sans text-slate-900 transition-colors duration-300 dark:bg-[#18212e] dark:text-slate-100">
+            <div className="min-h-screen bg-cafe-surface font-sans text-slate-900 transition-colors duration-300 dark:bg-cafe-dark dark:text-slate-100">
                 <main className="relative isolate flex min-h-screen items-center overflow-hidden px-4 py-8 sm:px-6 sm:py-12">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                         <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-red-300/30 blur-[110px] dark:bg-red-600/15" />
@@ -35,8 +35,8 @@ export default function AuthPageLayout({ title, header = '', description, childr
                             </Link>
                         </div>
 
-                        <div className="grid overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-[#263140]/90 dark:shadow-black/25 lg:grid-cols-[0.9fr_1.1fr]">
-                            <aside className="relative hidden overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-red-950 p-10 text-white lg:flex lg:flex-col lg:justify-between">
+                        <div className="grid overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-cafe-dark-card/90 dark:shadow-black/25 lg:grid-cols-[0.9fr_1.1fr]">
+                            <aside className="relative hidden overflow-hidden bg-gradient-to-br from-cafe-primary via-cafe-primary-dark to-cafe-dark p-10 text-white lg:flex lg:flex-col lg:justify-between">
                                 <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
                                 <div aria-hidden="true" className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10" />
                                 <div className="relative">
@@ -96,7 +96,7 @@ export function AuthField({ label, name, type = 'text', value, onChange, error, 
 }
 
 export function AuthButton({ children, processing }) {
-    return <button type="submit" disabled={processing} className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition-all hover:-translate-y-0.5 hover:bg-red-700 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#263140]">{processing ? 'Memproses...' : children}<ArrowUpRight size={17} aria-hidden="true" /></button>;
+    return <button type="submit" disabled={processing} className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cafe-secondary px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cafe-secondary/20 transition-all hover:-translate-y-0.5 hover:bg-cafe-secondary-dark active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cafe-secondary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-cafe-dark-card">{processing ? 'Memproses...' : children}<ArrowUpRight size={17} aria-hidden="true" /></button>;
 }
 
 export function AuthStatus({ children }) {

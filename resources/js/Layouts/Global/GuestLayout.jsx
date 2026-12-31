@@ -3,19 +3,19 @@ import { Link } from '@inertiajs/react';
 
 export default function GuestLayout({ children }) {
     return (
-        <div className="auth-guest-layout relative isolate min-h-screen overflow-hidden bg-[#edf4ff] text-slate-900 dark:bg-[#07162d] dark:text-slate-100">
+        <div className="auth-guest-layout relative isolate min-h-screen overflow-hidden bg-cafe-surface text-slate-900 dark:bg-cafe-dark dark:text-slate-100">
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-blue-200/30 blur-3xl dark:bg-blue-500/10"
+                className="pointer-events-none absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-cafe-tan/30 blur-3xl dark:bg-cafe-secondary/10"
             />
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-48 -right-24 h-[34rem] w-[34rem] rounded-full bg-sky-200/40 blur-3xl dark:bg-cyan-500/10"
+                className="pointer-events-none absolute -bottom-48 -right-24 h-[34rem] w-[34rem] rounded-full bg-cafe-tan/40 blur-3xl dark:bg-cafe-secondary/10"
             />
 
             <div className="relative mx-auto flex min-h-screen max-w-[1440px] items-center justify-center px-3 py-6 pb-24 sm:px-6 sm:py-10 sm:pb-24 lg:px-10 lg:py-12">
-                <div className="grid w-full overflow-hidden rounded-[28px] border border-white/80 bg-white/80 shadow-[0_28px_90px_-40px_rgba(27,74,145,0.34)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/85 dark:shadow-[0_28px_90px_-40px_rgba(0,0,0,0.8)] lg:min-h-[690px] lg:grid-cols-[0.92fr_1.08fr]">
-                    <aside className="relative hidden overflow-hidden bg-gradient-to-br from-[#2875e8] via-[#1856c8] to-[#103d98] px-10 py-11 text-white lg:flex lg:flex-col lg:justify-between xl:px-14 xl:py-12">
+                <div className="grid w-full overflow-hidden rounded-[28px] border border-white/80 bg-white/80 shadow-[0_28px_90px_-40px_rgba(77,48,4,0.34)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/85 dark:shadow-[0_28px_90px_-40px_rgba(0,0,0,0.8)] lg:min-h-[690px] lg:grid-cols-[0.92fr_1.08fr]">
+                    <aside className="relative hidden overflow-hidden bg-gradient-to-br from-cafe-primary via-cafe-primary-dark to-cafe-dark px-10 py-11 text-white lg:flex lg:flex-col lg:justify-between xl:px-14 xl:py-12">
                         <div
                             aria-hidden="true"
                             className="pointer-events-none absolute -right-32 top-[24%] h-[30rem] w-[30rem] rounded-full border border-white/15"
@@ -55,13 +55,13 @@ export default function GuestLayout({ children }) {
                             <h1 className="max-w-sm text-4xl font-semibold leading-[1.12] tracking-[-0.035em] xl:text-[3.25rem]">
                                 Lebih dekat ke hal yang sedang Anda kerjakan.
                             </h1>
-                            <p className="mt-5 max-w-sm text-base leading-7 text-blue-50/85">
+                            <p className="mt-5 max-w-sm text-base leading-7 text-cafe-tertiary/85">
                                 Masuk dengan email, username, atau akun Google.
                                 Lanjutkan aktivitas Anda dari sini.
                             </p>
                         </div>
 
-                        <p className="relative text-sm text-blue-100/80">
+                        <p className="relative text-sm text-cafe-border/80">
                             Profil dapat diatur setelah Anda masuk.
                         </p>
                     </aside>
@@ -71,9 +71,9 @@ export default function GuestLayout({ children }) {
                             <div className="mb-6 flex items-center gap-3 lg:hidden">
                                 <Link
                                     href="/"
-                                    className="inline-flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                    className="inline-flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cafe-secondary"
                                 >
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-[0_8px_20px_rgba(37,99,235,0.24)]">
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cafe-secondary text-white shadow-[0_8px_20px_rgba(77,48,4,0.24)]">
                                         <ApplicationLogo className="h-5 w-5 fill-current" />
                                     </span>
                                     <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">

@@ -1,131 +1,121 @@
 import { useState } from 'react';
-import { container, field, Heading, redButton, section } from './Shared';
+import { container, field, Heading, redButton, section, useCafeDetails } from './Shared';
 
 export default function Contact() {
     const [unavailable, setUnavailable] = useState(false);
+    const { address, hours, whatsapp, email } = useCafeDetails();
+    const contactDetails = [
+        ['fa-map-marker-alt', 'Alamat', address],
+        ['fa-phone-alt', 'WhatsApp', whatsapp],
+        ['fa-envelope', 'Email', email],
+        ['fa-clock', 'Jam operasional', hours],
+    ].filter(([, , value]) => value);
     return (
         <section id="contact-section" className={section}>
             <div className={container}>
                 <Heading
-                    eyebrow="Get In Touch"
-                    description="Have a question, feedback, or want to plan a special event? We'd love to hear from you."
+                    eyebrow="Hubungi kami"
+                    description="Ada pertanyaan atau masukan? Kami ingin mendengar dari Anda."
                 >
-                    Contact <span className="text-[#e8281a] dark:text-[#ff887b]">Us</span>
+                    Mari berbincang
                 </Heading>
                 <div className="grid gap-6 lg:grid-cols-3">
-                    <aside className="h-full rounded-[18px] bg-[#1a1a1a] p-[38px] text-white">
-                        <h3 className="font-['Playfair_Display',serif] text-2xl">Let's Talk</h3>
+                    <aside className="h-full rounded-[18px] bg-cafe-primary p-[38px] text-white">
+                        <h3 className="font-['Playfair_Display',serif] text-2xl">Djakarta Cafe</h3>
                         <p className="mt-[7px] text-[0.88rem] text-white/60">
-                            We typically respond within 2 hours during business hours.
+                            Informasi untuk menghubungi dan menemukan kami.
                         </p>
                         <div className="mt-[26px] space-y-5">
-                            {[
-                                [
-                                    'fa-map-marker-alt',
-                                    'Address',
-                                    '42 Flavor Street, Manhattan, New York, NY 10001',
-                                ],
-                                ['fa-phone-alt', 'Phone', '+1 (800) 123-4567'],
-                                ['fa-envelope', 'Email', 'hello@sarabfood.com'],
-                                ['fa-clock', 'Working Hours', 'Wed - Sun: 9 AM - 11 PM'],
-                            ].map(([icon, label, value]) => (
+                            {contactDetails.length === 0 && (
+                                <p className="text-sm text-white/70">
+                                    Informasi kontak belum tersedia.
+                                </p>
+                            )}
+                            {contactDetails.map(([icon, label, value]) => (
                                 <div key={label} className="flex items-start gap-[13px]">
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-[#e8281a]/[0.18] text-[#e8281a]">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-white/10 text-cafe-secondary-light">
                                         <i className={`fas ${icon}`} />
                                     </span>
                                     <div>
                                         <strong className="block text-[0.73rem] uppercase tracking-wider text-[#aaa]">
                                             {label}
                                         </strong>
-                                        <span className="block text-[0.87rem]">{value}</span>
+                                        <span className="block whitespace-pre-line text-[0.87rem]">
+                                            {value}
+                                        </span>
                                     </div>
                                 </div>
                             ))}
                         </div>
-                        <div className="mt-5 flex gap-2">
-                            {['facebook-f', 'instagram', 'twitter', 'youtube'].map((social) => (
-                                <a
-                                    key={social}
-                                    href="#"
-                                    aria-label={social}
-                                    className="flex h-[35px] w-[35px] items-center justify-center rounded-lg bg-white/[0.09] text-[#bbb] hover:bg-[#e8281a] hover:text-white"
-                                >
-                                    <i className={`fab fa-${social}`} />
-                                </a>
-                            ))}
-                        </div>
                     </aside>
                     <form
-                        className="grid gap-4 rounded-[18px] bg-white p-8 shadow-[0_6px_30px_rgba(0,0,0,0.08)] dark:bg-[#292d31] sm:grid-cols-2 lg:col-span-2"
+                        className="grid gap-4 rounded-[18px] bg-white p-8 shadow-[0_6px_30px_rgba(77,48,4,0.09)] dark:bg-cafe-dark-card sm:grid-cols-2 lg:col-span-2"
                         onSubmit={(event) => {
                             event.preventDefault();
                             setUnavailable(true);
                         }}
                     >
-                        <label className="text-[0.83rem] font-semibold text-[#1a1a1a] dark:text-[#f5f2ee]">
-                            Your Name *
-                            <input className={field} name="name" required placeholder="John Doe" />
+                        <label className="text-[0.83rem] font-semibold text-cafe-primary dark:text-cafe-dark-text">
+                            Nama *
+                            <input className={field} name="name" required autoComplete="name" />
                         </label>
-                        <label className="text-[0.83rem] font-semibold text-[#1a1a1a] dark:text-[#f5f2ee]">
-                            Email Address *
+                        <label className="text-[0.83rem] font-semibold text-cafe-primary dark:text-cafe-dark-text">
+                            Email *
                             <input
                                 className={field}
                                 type="email"
                                 name="email"
                                 required
-                                placeholder="you@email.com"
+                                autoComplete="email"
                             />
                         </label>
-                        <label className="text-[0.83rem] font-semibold text-[#1a1a1a] dark:text-[#f5f2ee]">
-                            Phone Number
-                            <input
-                                className={field}
-                                type="tel"
-                                name="phone"
-                                placeholder="+1 (800) 000-0000"
-                            />
+                        <label className="text-[0.83rem] font-semibold text-cafe-primary dark:text-cafe-dark-text">
+                            Nomor telepon
+                            <input className={field} type="tel" name="phone" autoComplete="tel" />
                         </label>
-                        <label className="text-[0.83rem] font-semibold text-[#1a1a1a] dark:text-[#f5f2ee]">
-                            Subject *
+                        <label className="text-[0.83rem] font-semibold text-cafe-primary dark:text-cafe-dark-text">
+                            Subjek *
                             <select className={field} name="subject">
-                                {[
-                                    'General Inquiry',
-                                    'Catering & Events',
-                                    'Feedback',
-                                    'Partnership',
-                                    'Media & Press',
-                                ].map((value) => (
-                                    <option key={value}>{value}</option>
-                                ))}
+                                {['Pertanyaan umum', 'Acara', 'Masukan', 'Kerja sama', 'Media'].map(
+                                    (value) => (
+                                        <option key={value}>{value}</option>
+                                    ),
+                                )}
                             </select>
                         </label>
-                        <label className="text-[0.83rem] font-semibold text-[#1a1a1a] dark:text-[#f5f2ee] sm:col-span-2">
-                            Message *
+                        <label className="text-[0.83rem] font-semibold text-cafe-primary dark:text-cafe-dark-text sm:col-span-2">
+                            Pesan *
                             <textarea
                                 className={field}
                                 name="message"
                                 rows={5}
                                 required
-                                placeholder="Write your message here..."
+                                placeholder="Tulis pesan Anda"
                             />
                         </label>
                         <div className="sm:col-span-2">
                             <button type="submit" className={redButton}>
                                 <i className="fas fa-paper-plane" />
-                                Send Message
+                                Kirim pesan
                             </button>
                             <p
-                                className="mt-4 text-sm text-gray-500 dark:text-[#c0c5ca]"
+                                className="mt-4 text-sm text-gray-500 dark:text-cafe-dark-muted"
                                 role={unavailable ? 'alert' : undefined}
                             >
-                                Online messages are not connected yet. Please email{' '}
-                                <a
-                                    className="font-bold text-[#e8281a] dark:text-[#ff887b]"
-                                    href="mailto:hello@sarabfood.com"
-                                >
-                                    hello@sarabfood.com
-                                </a>
-                                .
+                                Formulir pesan belum terhubung dan belum mengirimkan data.
+                                {email && (
+                                    <>
+                                        {' '}
+                                        Silakan hubungi{' '}
+                                        <a
+                                            className="font-bold text-cafe-secondary-dark dark:text-cafe-secondary-light"
+                                            href={`mailto:${email}`}
+                                        >
+                                            {email}
+                                        </a>
+                                        .
+                                    </>
+                                )}
                             </p>
                         </div>
                     </form>

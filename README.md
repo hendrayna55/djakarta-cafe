@@ -114,6 +114,11 @@ bersifat sementara dan belum terhubung ke pemesanan atau pembayaran.
 
 ## Menggunakan context tema
 
+Palet warna web didefinisikan pada bagian `colors.cafe` di `tailwind.config.js`:
+cokelat logo sebagai `primary`, merah sebagai `secondary`, dan krem sebagai
+`tertiary`. Gunakan variasi `cafe-*` untuk permukaan dan mode gelap agar warna
+tetap konsisten. Warna status dan logo layanan pihak ketiga tetap terpisah.
+
 Semua halaman React dibungkus `ThemeProvider`. Gunakan `useTheme` dari komponen atau layout mana pun:
 
 ```jsx

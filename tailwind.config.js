@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
+import colors from 'tailwindcss/colors';
 import forms from '@tailwindcss/forms';
 
 /** @type {import('tailwindcss').Config} */
@@ -27,13 +28,37 @@ export default {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
             colors: {
+                cafe: {
+                    primary: '#4d3004',
+                    'primary-dark': '#2f1c03',
+                    secondary: '#df2228',
+                    'secondary-dark': '#b91c24',
+                    'secondary-light': '#ffaaa7',
+                    tertiary: '#fffaf3',
+                    surface: '#f7efe5',
+                    'surface-soft': '#fff5e9',
+                    border: '#e8d9c8',
+                    earth: '#916030',
+                    tan: '#d9b786',
+                    dark: '#1d130b',
+                    'dark-surface': '#2c2015',
+                    'dark-card': '#3c2b1d',
+                    'dark-raised': '#4a3525',
+                    'dark-border': '#775f4c',
+                    'dark-text': '#f9f1e4',
+                    'dark-muted': '#ded0c0',
+                    'selection': '#fff0ed',
+                    'dark-selection': '#513426',
+                },
                 current: "currentColor",
                 transparent: "transparent",
                 white: "#ffffff",
                 black: "#101828",
                 gray: {
+                    ...colors.stone,
                     dark: "#1a2231"
                 },
+                slate: colors.stone,
                 "theme-pink": {
                     500: "#ee46bc",
                 },

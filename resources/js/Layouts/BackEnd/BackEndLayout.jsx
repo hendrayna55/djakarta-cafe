@@ -10,7 +10,7 @@ const LayoutContent = ({ children, title }) => {
   const { isExpanded } = useSidebar();
 
     return (
-        <div className="min-h-screen bg-[#eef1f5] bg-[radial-gradient(ellipse_at_top_right,_#fff_0%,_transparent_45%),linear-gradient(145deg,_#eef1f5,_#e7ebf0)] text-slate-800 xl:flex dark:bg-[#151e2a] dark:bg-[radial-gradient(ellipse_at_top_right,_#293748_0%,_transparent_48%),linear-gradient(145deg,_#182331,_#111923)] dark:text-slate-100">
+        <div className="min-h-screen bg-gradient-to-br from-cafe-tertiary to-cafe-surface text-slate-800 xl:flex dark:from-cafe-dark-surface dark:to-cafe-dark dark:text-slate-100">
             <div>
                 <AppSidebar />
                 <Backdrop />

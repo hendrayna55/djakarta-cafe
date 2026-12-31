@@ -23,7 +23,7 @@ export default function ThemeToggle({ position = 'bottom-right' }) {
             type="button"
             onClick={toggleTheme}
             aria-label={`Beralih ke mode ${targetTheme === 'dark' ? 'gelap' : 'terang'}`}
-            className={`fixed z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white/95 text-slate-700 shadow-[0_8px_24px_rgba(27,74,145,0.16)] backdrop-blur transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:focus:ring-offset-slate-950 ${positionClassName}`}
+            className={`fixed z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-cafe-border bg-white/95 text-slate-700 shadow-[0_8px_24px_rgba(77,48,4,0.16)] backdrop-blur transition focus:outline-none focus:ring-2 focus:ring-cafe-secondary focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:focus:ring-offset-slate-950 ${positionClassName}`}
         >
             <svg
                 aria-hidden="true"

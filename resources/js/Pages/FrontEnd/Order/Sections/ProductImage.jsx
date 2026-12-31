@@ -12,7 +12,7 @@ export default function ProductImage({ product, compact = false, list = false })
     return (
         <div
             aria-hidden="true"
-            className={`${size} flex items-center justify-center bg-[#fce7d4] text-[#c45b29] dark:bg-[#49372e] dark:text-[#ffd1a2]`}
+            className={`${size} flex items-center justify-center bg-cafe-surface text-cafe-earth dark:bg-cafe-dark-selection dark:text-cafe-tan`}
         >
             <i className={`fas ${product.icon} ${compact ? 'text-2xl' : 'text-5xl'}`} />
         </div>

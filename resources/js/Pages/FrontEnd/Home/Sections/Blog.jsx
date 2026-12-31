@@ -1,41 +1,25 @@
 import { container, Heading, image, section } from './Shared';
 
 const posts = [
-    [
-        '14 Mar',
-        'Food & Health',
-        'Healthy Fast Food: A Myth or Beautiful Reality',
-        'James Writer',
-        24,
-    ],
-    [
-        '28 Feb',
-        'Food Science',
-        "Is Fast Food Getting Healthier? Here's What We Found",
-        'Sarah Grain',
-        18,
-    ],
-    [
-        '05 Jan',
-        'Recipes',
-        "Innovative Hot Chickpeas Flake Crackin' Recipe at Home",
-        'Chef Marcus',
-        32,
-    ],
+    ['14 Mar', 'Cerita', 'Cerita rasa Indonesia', 'James Writer', 24],
+    ['28 Feb', 'Suasana', 'Secangkir kopi dan waktu bersantai', 'Sarah Grain', 18],
+    ['05 Jan', 'Kabar', 'Kabar dari Djakarta Cafe', 'Chef Marcus', 32],
 ];
 export default function Blog() {
     return (
-        <section id="blog" className={`${section} bg-[#f9f5f0] dark:bg-[#202328]`}>
+        <section id="blog" className={`${section} bg-cafe-surface dark:bg-cafe-dark-surface`}>
             <div className={container}>
-                <Heading eyebrow="News & Updates">
-                    Our Latest <span className="text-[#e8281a] dark:text-[#ff887b]">Blog</span>{' '}
-                    Posts
+                <Heading
+                    eyebrow="Kabar dan cerita"
+                    description="Artikel berikut masih berupa contoh dari template dan belum terhubung ke konten Djakarta Cafe."
+                >
+                    Catatan dari kafe
                 </Heading>
                 <div className="grid gap-6 md:grid-cols-3">
                     {posts.map(([date, tag, title, author, comments], i) => (
                         <article
                             key={title}
-                            className="overflow-hidden rounded-[18px] bg-white shadow-[0_4px_18px_rgba(0,0,0,0.06)] dark:bg-[#292d31]"
+                            className="overflow-hidden rounded-[18px] bg-white shadow-[0_4px_18px_rgba(77,48,4,0.08)] transition hover:-translate-y-1 hover:shadow-xl dark:bg-cafe-dark-card"
                         >
                             <div className="relative">
                                 <img
@@ -43,7 +27,7 @@ export default function Blog() {
                                     alt=""
                                     className="h-[195px] w-full object-cover"
                                 />
-                                <span className="absolute left-[14px] top-[14px] rounded-[9px] bg-[#e8281a] px-[11px] py-[5px] text-center font-bold leading-tight text-white">
+                                <span className="absolute left-[14px] top-[14px] rounded-[9px] bg-cafe-secondary px-[11px] py-[5px] text-center font-bold leading-tight text-white">
                                     <span className="block text-lg">{date.split(' ')[0]}</span>
                                     <span className="text-[0.63rem] uppercase">
                                         {date.split(' ')[1]}
@@ -51,23 +35,23 @@ export default function Blog() {
                                 </span>
                             </div>
                             <div className="p-5">
-                                <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-[#e8281a] dark:text-[#ff887b]">
+                                <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-cafe-secondary-dark dark:text-cafe-secondary-light">
                                     {tag}
                                 </p>
-                                <h3 className="mt-[7px] text-base font-bold text-[#1a1a1a] dark:text-[#f5f2ee]">
+                                <h3 className="mt-[7px] text-base font-bold text-cafe-primary dark:text-cafe-dark-text">
                                     <a href="#blog">{title}</a>
                                 </h3>
-                                <p className="my-3 text-[0.76rem] text-[#bbb] dark:text-[#c0c5ca]">
-                                    <i className="fas fa-user mr-1 text-[#e8281a]" />
+                                <p className="my-3 text-[0.76rem] text-[#bbb] dark:text-cafe-dark-muted">
+                                    <i className="fas fa-user mr-1 text-cafe-secondary-dark dark:text-cafe-secondary-light" />
                                     {author}{' '}
-                                    <i className="fas fa-comment ml-3 mr-1 text-[#e8281a]" />
+                                    <i className="fas fa-comment ml-3 mr-1 text-cafe-secondary-dark dark:text-cafe-secondary-light" />
                                     {comments} Comments
                                 </p>
                                 <a
                                     href="#blog"
-                                    className="text-[0.8rem] font-semibold text-[#e8281a] dark:text-[#ff887b]"
+                                    className="text-[0.8rem] font-semibold text-cafe-secondary-dark dark:text-cafe-secondary-light"
                                 >
-                                    Read More <i className="fas fa-arrow-right ml-1" />
+                                    Contoh artikel <i className="fas fa-arrow-right ml-1" />
                                 </a>
                             </div>
                         </article>

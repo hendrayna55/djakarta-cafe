@@ -66,7 +66,7 @@ export default function AppSidebar() {
 
     const itemClass = (active) => `group relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-2xl px-2.5 text-left text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-700 motion-reduce:transition-none ${
         active
-            ? "bg-gradient-to-br from-[#c52b21] via-[#ab1b15] to-[#79110e] text-white shadow-[0_8px_18px_-8px_rgba(127,29,29,0.65),inset_0_1px_0_rgba(255,255,255,0.28)]"
+            ? "bg-gradient-to-br from-cafe-secondary to-cafe-secondary-dark text-white shadow-[0_8px_18px_-8px_rgba(127,29,29,0.65),inset_0_1px_0_rgba(255,255,255,0.28)]"
             : "text-slate-600 hover:bg-white/90 hover:text-slate-950 hover:shadow-[0_5px_18px_-10px_rgba(15,23,42,0.25)] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white"
     } ${showLabels ? "" : "lg:justify-center"}`;
 

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useHome } from '@/Contexts/FrontEnd/HomeContext';
+import { menuItems } from '@/Data/FrontEnd/menuData';
 import { categories } from './Category';
-import { image, Modal } from './Shared';
+import { Modal } from './Shared';
 
 export default function SearchOverlayPopUp() {
     const { searchOpen, setSearchOpen, setCategory, setSearch } = useHome();
@@ -38,7 +39,7 @@ export default function SearchOverlayPopUp() {
                     placeholder="Search burgers, pizza, chicken..."
                 />
                 <button
-                    className="bg-[#e8281a] px-[26px] text-white hover:bg-[#c01e12]"
+                    className="bg-cafe-secondary px-[26px] text-white hover:bg-cafe-secondary-dark"
                     type="submit"
                     aria-label="Search"
                 >
@@ -46,7 +47,7 @@ export default function SearchOverlayPopUp() {
                 </button>
             </form>
             <div className="mt-7 flex flex-wrap justify-center gap-[9px]">
-                {[...categories, ['pasta', 'Pasta']].map(([id, label], index) => (
+                {categories.map(([id, label]) => (
                     <button
                         key={id}
                         type="button"
@@ -54,40 +55,30 @@ export default function SearchOverlayPopUp() {
                             setQuery('');
                             submit('', id);
                         }}
-                        className="flex items-center gap-[7px] rounded-full border border-white/15 bg-white/[0.07] px-[18px] py-[7px] text-[0.83rem] text-white/80 hover:border-[#e8281a] hover:bg-[#e8281a] hover:text-white"
+                        className="flex items-center gap-[7px] rounded-full border border-white/15 bg-white/[0.07] px-[18px] py-[7px] text-[0.83rem] text-white/80 hover:border-cafe-secondary hover:bg-cafe-secondary hover:text-white"
                     >
-                        <img
-                            src={image(`menu/${[1, 1, 2, 3, 4, 5, 6][index]}.jpg`)}
-                            alt=""
-                            className="h-[26px] w-[26px] rounded-full object-cover"
-                        />
                         {label}
                     </button>
                 ))}
             </div>
             <div className="mt-[26px] text-center">
                 <p className="mb-[9px] text-[0.8rem] text-white/45">
-                    <i className="fas fa-fire mr-1 text-[#f6a623]" />
-                    Trending Searches
+                    <i className="fas fa-fire mr-1 text-cafe-tan" />
+                    Coba cari
                 </p>
                 <div className="flex flex-wrap justify-center gap-1.5">
-                    {[
-                        'Smash Burger',
-                        'Nashville Chicken',
-                        'Truffle Pizza',
-                        'Lava Cake',
-                        'Loaded Fries',
-                        'Mango Shake',
-                    ].map((tag) => (
-                        <button
-                            type="button"
-                            key={tag}
-                            onClick={() => setQuery(tag)}
-                            className="rounded-full border border-[#f6a623]/30 bg-[#f6a623]/[0.13] px-[13px] py-[3px] text-[0.76rem] text-[#f6a623] hover:bg-[#f6a623] hover:text-[#1a1a1a]"
-                        >
-                            {tag}
-                        </button>
-                    ))}
+                    {menuItems
+                        .filter((item) => item.featured)
+                        .map(({ id, title }) => (
+                            <button
+                                type="button"
+                                key={id}
+                                onClick={() => setQuery(title)}
+                                className="rounded-full border border-cafe-tan/30 bg-cafe-tan/[0.13] px-[13px] py-[3px] text-[0.76rem] text-cafe-tan hover:bg-cafe-tan hover:text-cafe-primary"
+                            >
+                                {title}
+                            </button>
+                        ))}
                 </div>
             </div>
         </Modal>

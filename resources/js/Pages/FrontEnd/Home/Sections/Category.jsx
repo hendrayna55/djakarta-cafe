@@ -1,28 +1,39 @@
 import { useHome } from '@/Contexts/FrontEnd/HomeContext';
+import { categories as menuCategories, menuItems } from '@/Data/FrontEnd/menuData';
 import { container, Heading, image, section } from './Shared';
 
-export const categories = [
-    ['all', 'All Items', '99 items'],
-    ['burgers', 'Burgers', '24 items'],
-    ['pizza', 'Pizza', '18 items'],
-    ['chicken', 'Fried Chicken', '15 items'],
-    ['wraps', 'Wraps', '12 items'],
-    ['desserts', 'Desserts', '20 items'],
-];
+const categoryImages = {
+    all: 'category/1.jpg',
+    burgers: 'category/2.jpg',
+    pizza: 'category/3.jpg',
+    chicken: 'category/4.jpg',
+    wraps: 'category/5.jpg',
+    desserts: 'category/6.jpg',
+    pasta: 'menu/6.jpg',
+};
+
+export const categories = menuCategories
+    .filter(
+        ({ id }) => id === 'all' || menuItems.some((item) => item.featured && item.category === id),
+    )
+    .map(({ id, label }) => [id, id === 'all' ? 'Semua' : label]);
 
 export default function Category() {
     const { category, setCategory, setSearch } = useHome();
     return (
-        <section id="category" className={`${section} bg-[#fff8f0] dark:bg-[#202328]`}>
+        <section
+            id="category"
+            className={`${section} bg-cafe-surface-soft dark:bg-cafe-dark-surface`}
+        >
             <div className={container}>
                 <Heading
-                    eyebrow="What We Offer"
-                    description="From sizzling burgers to exotic world cuisines - find your favourite in our menu"
+                    eyebrow="Pilihan menu"
+                    description="Pilih kategori untuk melihat contoh menu unggulan. Data menu masih menggunakan data contoh."
                 >
-                    Browse by <span className="text-[#e8281a] dark:text-[#ff887b]">Category</span>
+                    Ingin menikmati apa hari ini?
                 </Heading>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                    {categories.map(([id, name, count], index) => (
+                <div className="flex flex-wrap justify-center gap-4">
+                    {categories.map(([id, name]) => (
                         <button
                             key={id}
                             type="button"
@@ -33,18 +44,25 @@ export default function Category() {
                                     .getElementById('menu')
                                     ?.scrollIntoView({ behavior: 'smooth' });
                             }}
-                            className={`rounded-[15px] border-2 bg-white px-[14px] py-[22px] text-center shadow-[0_4px_18px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-[7px] hover:border-[#e8281a] hover:shadow-[0_14px_38px_rgba(232,40,26,0.14)] dark:bg-[#292d31] ${category === id ? '-translate-y-[7px] border-[#e8281a]' : 'border-transparent'}`}
+                            aria-pressed={category === id}
+                            className={`w-[calc(50%-0.5rem)] rounded-[18px] border-2 bg-white px-[14px] py-[22px] text-center shadow-[0_4px_18px_rgba(77,48,4,0.07)] transition duration-300 hover:-translate-y-[7px] hover:border-cafe-earth hover:shadow-[0_14px_38px_rgba(77,48,4,0.14)] dark:bg-cafe-dark-card sm:w-[170px] ${category === id ? '-translate-y-[7px] border-cafe-earth' : 'border-transparent'}`}
                         >
                             <img
-                                src={image(`category/${index + 1}.jpg`)}
+                                src={image(categoryImages[id])}
                                 alt=""
                                 className="mx-auto mb-3 h-[86px] w-[86px] rounded-full object-cover"
                             />
-                            <strong className="mb-[3px] block text-[0.86rem] font-semibold text-[#1a1a1a] dark:text-[#f5f2ee]">
+                            <strong className="mb-[3px] block text-[0.86rem] font-semibold text-cafe-primary dark:text-cafe-dark-text">
                                 {name}
                             </strong>
-                            <span className="text-[0.73rem] text-[#bbb] dark:text-[#c0c5ca]">
-                                {count}
+                            <span className="text-[0.73rem] text-[#786a5d] dark:text-cafe-dark-muted">
+                                {
+                                    menuItems.filter(
+                                        (item) =>
+                                            item.featured && (id === 'all' || item.category === id),
+                                    ).length
+                                }{' '}
+                                menu
                             </span>
                         </button>
                     ))}

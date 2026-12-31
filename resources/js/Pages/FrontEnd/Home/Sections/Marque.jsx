@@ -1,16 +1,8 @@
-const items = [
-    'Crispy Fried Chicken',
-    'Gourmet Burgers',
-    'Artisan Pizzas',
-    'Fresh Wraps & Rolls',
-    'Loaded Fries',
-    'Ice Cream Shakes',
-    'Grilled Sandwiches',
-];
+const items = ['Djakarta Cafe', 'Rasa Indonesia', 'Osaka, Japan', 'Selamat Datang'];
 
 export default function Marque() {
     return (
-        <div className="overflow-hidden bg-[#e8281a] py-[13px] text-white">
+        <div className="overflow-hidden border-y border-cafe-tan/30 bg-cafe-primary py-4 text-cafe-tertiary">
             <div className="flex w-max motion-safe:animate-marquee">
                 {[0, 1].map((copy) => (
                     <div

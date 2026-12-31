@@ -71,7 +71,7 @@ export default function OrderContent() {
     }
 
     return (
-        <div id="hero" className="bg-[#f9f5f0] pb-20 pt-10 dark:bg-[#17191c]">
+        <div id="hero" className="bg-cafe-surface pb-20 pt-10 dark:bg-cafe-dark">
             <div
                 className={`${container} grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]`}
             >

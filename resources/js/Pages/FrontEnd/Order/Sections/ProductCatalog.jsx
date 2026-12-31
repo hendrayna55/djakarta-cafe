@@ -36,12 +36,12 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
         <section aria-labelledby="menu-heading">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p className="font-['Dancing_Script',cursive] text-xl text-[#d5291b] dark:text-[#ff887b]">
+                    <p className="font-['Dancing_Script',cursive] text-xl text-cafe-secondary-dark dark:text-cafe-secondary-light">
                         Made for every craving
                     </p>
                     <h1
                         id="menu-heading"
-                        className="mt-1 font-['Playfair_Display',serif] text-3xl font-bold text-[#1a1a1a] dark:text-[#f5f2ee]"
+                        className="mt-1 font-['Playfair_Display',serif] text-3xl font-bold text-cafe-primary dark:text-cafe-dark-text"
                     >
                         Explore the menu
                     </h1>
@@ -58,7 +58,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                         value={query}
                         onChange={(event) => changeQuery(event.target.value)}
                         placeholder="Search menu..."
-                        className="w-full rounded-full border border-[#e7ded5] bg-white py-3 pl-11 pr-4 text-sm text-[#1a1a1a] focus:border-[#e8281a] focus:ring-[#e8281a] dark:border-[#535960] dark:bg-[#292d31] dark:text-white dark:placeholder:text-[#bfc4c9]"
+                        className="w-full rounded-full border border-[#e7ded5] bg-white py-3 pl-11 pr-4 text-sm text-cafe-primary focus:border-cafe-secondary focus:ring-cafe-secondary dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-white dark:placeholder:text-cafe-dark-muted"
                     />
                 </label>
             </div>
@@ -69,7 +69,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                         type="button"
                         onClick={() => changeCategory(item.id)}
                         aria-pressed={category === item.id}
-                        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${category === item.id ? 'border-[#e8281a] bg-[#e8281a] text-white' : 'border-[#e8e1da] bg-white text-[#555] hover:border-[#e8281a] hover:text-[#d5291b] dark:border-[#535960] dark:bg-[#292d31] dark:text-[#e8e4df] dark:hover:text-[#ff887b]'}`}
+                        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${category === item.id ? 'border-cafe-secondary bg-cafe-secondary text-white' : 'border-cafe-border bg-white text-[#555] hover:border-cafe-secondary hover:text-cafe-secondary-dark dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text dark:hover:text-cafe-secondary-light'}`}
                     >
                         <i className={`fas ${item.icon} text-xs`} aria-hidden="true" />
                         {item.label}
@@ -77,7 +77,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                 ))}
             </div>
             <div className="mb-4 mt-7 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-[#777] dark:text-[#c0c5ca]" aria-live="polite">
+                <p className="text-sm text-[#777] dark:text-cafe-dark-muted" aria-live="polite">
                     {visibleProducts.length > 0
                         ? `Showing ${startIndex + 1}–${startIndex + pageProducts.length} of ${visibleProducts.length} items`
                         : 'No items available'}
@@ -85,7 +85,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                 <div
                     role="group"
                     aria-label="Product display"
-                    className="flex rounded-lg border border-[#e8e1da] bg-white p-1 dark:border-[#535960] dark:bg-[#292d31]"
+                    className="flex rounded-lg border border-cafe-border bg-white p-1 dark:border-cafe-dark-border dark:bg-cafe-dark-card"
                 >
                     {[
                         { id: 'grid', label: 'Grid view', icon: 'fa-th-large' },
@@ -97,7 +97,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                             aria-label={option.label}
                             aria-pressed={view === option.id}
                             onClick={() => setView(option.id)}
-                            className={`flex h-9 w-9 items-center justify-center rounded-md transition ${view === option.id ? 'bg-[#e8281a] text-white' : 'text-[#777] hover:text-[#d5291b] dark:text-[#c0c5ca] dark:hover:text-[#ff887b]'}`}
+                            className={`flex h-9 w-9 items-center justify-center rounded-md transition ${view === option.id ? 'bg-cafe-secondary text-white' : 'text-[#777] hover:text-cafe-secondary-dark dark:text-cafe-dark-muted dark:hover:text-cafe-secondary-light'}`}
                         >
                             <i className={`fas ${option.icon}`} aria-hidden="true" />
                         </button>
@@ -130,7 +130,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                                 type="button"
                                 disabled={currentPage === 1}
                                 onClick={() => setPage(currentPage - 1)}
-                                className="rounded-lg border border-[#e8e1da] bg-white px-4 py-2 text-sm font-semibold text-[#555] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#535960] dark:bg-[#292d31] dark:text-[#e8e4df]"
+                                className="rounded-lg border border-cafe-border bg-white px-4 py-2 text-sm font-semibold text-[#555] disabled:cursor-not-allowed disabled:opacity-40 dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text"
                             >
                                 Previous
                             </button>
@@ -144,7 +144,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                                             pageNumber === currentPage ? 'page' : undefined
                                         }
                                         onClick={() => setPage(pageNumber)}
-                                        className={`h-10 min-w-10 rounded-lg px-3 text-sm font-semibold ${pageNumber === currentPage ? 'bg-[#e8281a] text-white' : 'border border-[#e8e1da] bg-white text-[#555] dark:border-[#535960] dark:bg-[#292d31] dark:text-[#e8e4df]'}`}
+                                        className={`h-10 min-w-10 rounded-lg px-3 text-sm font-semibold ${pageNumber === currentPage ? 'bg-cafe-secondary text-white' : 'border border-cafe-border bg-white text-[#555] dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text'}`}
                                     >
                                         {pageNumber}
                                     </button>
@@ -154,7 +154,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                                 type="button"
                                 disabled={currentPage === totalPages}
                                 onClick={() => setPage(currentPage + 1)}
-                                className="rounded-lg border border-[#e8e1da] bg-white px-4 py-2 text-sm font-semibold text-[#555] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#535960] dark:bg-[#292d31] dark:text-[#e8e4df]"
+                                className="rounded-lg border border-cafe-border bg-white px-4 py-2 text-sm font-semibold text-[#555] disabled:cursor-not-allowed disabled:opacity-40 dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text"
                             >
                                 Next
                             </button>
@@ -162,11 +162,11 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                     )}
                 </>
             ) : (
-                <div className="rounded-2xl border border-dashed border-[#d8cdc1] px-6 py-14 text-center dark:border-[#535960]">
-                    <p className="font-semibold text-[#1a1a1a] dark:text-[#f5f2ee]">
+                <div className="rounded-2xl border border-dashed border-[#d8cdc1] px-6 py-14 text-center dark:border-cafe-dark-border">
+                    <p className="font-semibold text-cafe-primary dark:text-cafe-dark-text">
                         No items found
                     </p>
-                    <p className="mt-2 text-sm text-[#777] dark:text-[#c0c5ca]">
+                    <p className="mt-2 text-sm text-[#777] dark:text-cafe-dark-muted">
                         Try another search or category.
                     </p>
                     <button
@@ -175,7 +175,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                             changeQuery('');
                             changeCategory('all');
                         }}
-                        className="mt-4 text-sm font-semibold text-[#d5291b] underline dark:text-[#ff887b]"
+                        className="mt-4 text-sm font-semibold text-cafe-secondary-dark underline dark:text-cafe-secondary-light"
                     >
                         Show all items
                     </button>

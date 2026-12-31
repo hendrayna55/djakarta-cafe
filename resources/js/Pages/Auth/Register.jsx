@@ -7,12 +7,12 @@ import GuestLayout from '@/Layouts/Global/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
 const inputClassName =
-    '!block !w-full !rounded-xl !border-blue-100 !bg-blue-50/50 !px-4 !py-3 !text-sm !text-slate-900 !shadow-none placeholder:!text-slate-400 focus:!border-blue-500 focus:!ring-4 focus:!ring-blue-500/10 dark:!border-slate-700 dark:!bg-[#0d1d35] dark:!text-slate-100 dark:placeholder:!text-slate-500 dark:focus:!border-blue-400 dark:focus:!ring-blue-400/10';
+    '!block !w-full !rounded-xl !border-cafe-border !bg-cafe-tertiary/50 !px-4 !py-3 !text-sm !text-slate-900 !shadow-none placeholder:!text-slate-400 focus:!border-cafe-secondary focus:!ring-4 focus:!ring-cafe-secondary/10 dark:!border-slate-700 dark:!bg-cafe-dark dark:!text-slate-100 dark:placeholder:!text-slate-500 dark:focus:!border-cafe-secondary-light dark:focus:!ring-cafe-secondary-light/10';
 
 const spacedInputClassName = `mt-2 ${inputClassName}`;
 
 const buttonClassName =
-    '!w-full !justify-center !rounded-xl !bg-gradient-to-r !from-blue-600 !to-cyan-500 !px-5 !py-3.5 !text-sm !font-semibold !normal-case !tracking-normal !shadow-[0_10px_24px_rgba(37,99,235,0.24)] hover:!from-blue-700 hover:!to-cyan-600 focus:!ring-blue-400/50 dark:!from-blue-500 dark:!to-cyan-400 dark:!text-white';
+    '!w-full !justify-center !rounded-xl !bg-gradient-to-r !from-cafe-secondary !to-cafe-secondary-dark !px-5 !py-3.5 !text-sm !font-semibold !normal-case !tracking-normal !shadow-[0_10px_24px_rgba(77,48,4,0.24)] hover:!from-cafe-secondary-dark hover:!to-cafe-secondary-dark focus:!ring-cafe-secondary-light/50 dark:!from-cafe-secondary dark:!to-cafe-secondary-dark dark:!text-white';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -233,7 +233,7 @@ export default function Register() {
                 Sudah punya akun?{' '}
                 <Link
                     href={route('login')}
-                    className="font-semibold text-blue-700 hover:text-blue-900 focus:outline-none focus-visible:underline dark:text-blue-300 dark:hover:text-blue-200"
+                    className="font-semibold text-cafe-secondary-dark hover:text-cafe-primary-dark focus:outline-none focus-visible:underline dark:text-cafe-secondary-light dark:hover:text-cafe-tan"
                 >
                     Masuk
                 </Link>

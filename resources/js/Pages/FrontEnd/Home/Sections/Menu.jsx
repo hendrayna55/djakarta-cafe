@@ -2,30 +2,7 @@ import { useState } from 'react';
 import { useHome } from '@/Contexts/FrontEnd/HomeContext';
 import { container, Heading, Modal, redButton, section } from './Shared';
 import { menuItems } from '@/Data/FrontEnd/menuData';
-const filters = [
-    ['all', 'All'],
-    ['burgers', 'Burgers'],
-    ['pizza', 'Pizza'],
-    ['chicken', 'Chicken'],
-    ['wraps', 'Wraps'],
-    ['desserts', 'Desserts'],
-    ['pasta', 'Pasta'],
-];
-const badges = {
-    burgers: ['Hot', 'bg-[#f6a623] text-[#1a1a1a]'],
-    pizza: ['New', 'bg-[#2d6a4f] text-white'],
-    chicken: ['Best Seller', 'bg-[#e8281a] text-white'],
-    desserts: ['New', 'bg-[#2d6a4f] text-white'],
-    pasta: ["Chef's Pick", 'bg-[#f6a623] text-[#1a1a1a]'],
-};
-const summaries = {
-    burgers: 'Double smashed patty, cheddar, caramelized onions, pickles & special sauce',
-    pizza: 'San Marzano tomatoes, buffalo mozzarella, basil & truffle oil on sourdough',
-    chicken: 'Crispy fried chicken in fiery Nashville spice blend with honey drizzle',
-    wraps: 'Grilled chicken, peppers, sour cream & guacamole in a warm tortilla',
-    desserts: 'Molten chocolate cake with Nutella center, vanilla ice cream & caramel',
-    pasta: 'Al dente tagliatelle, wild mushrooms, black truffle, parmesan & thyme',
-};
+import { categories } from './Category';
 
 export default function Menu() {
     const { category, setCategory, search, setSearch, setCartCount } = useHome();
@@ -45,13 +22,16 @@ export default function Menu() {
         setQuantity(1);
     };
     return (
-        <section id="menu" className={`${section} bg-[#f9f5f0] dark:bg-[#202328]`}>
+        <section id="menu" className={`${section} bg-cafe-surface dark:bg-cafe-dark-surface`}>
             <div className={container}>
-                <Heading eyebrow="What's Cooking">
-                    Our Delicious <span className="text-[#e8281a] dark:text-[#ff887b]">Menu</span>
+                <Heading
+                    eyebrow="Dari menu"
+                    description="Menu, harga, foto, dan penilaian berikut masih berupa data contoh."
+                >
+                    Pilihan untuk dinikmati
                 </Heading>
                 <div className="mb-6 flex flex-wrap justify-center gap-1.5">
-                    {filters.map(([id, label]) => (
+                    {categories.map(([id, label]) => (
                         <button
                             key={id}
                             type="button"
@@ -60,7 +40,7 @@ export default function Menu() {
                                 setSearch('');
                             }}
                             aria-pressed={category === id && !search}
-                            className={`rounded-full border-2 px-5 py-2 text-[0.84rem] font-semibold ${category === id && !search ? 'border-[#e8281a] bg-[#e8281a] text-white shadow-[0_5px_18px_rgba(232,40,26,0.24)]' : 'border-[#e5e5e5] bg-white text-[#666] hover:border-[#e8281a] hover:bg-[#e8281a] hover:text-white dark:border-[#535960] dark:bg-[#292d31] dark:text-[#e8e4df] dark:hover:border-[#e8281a] dark:hover:bg-[#e8281a] dark:hover:text-white'}`}
+                            className={`rounded-full border-2 px-5 py-2 text-[0.84rem] font-semibold transition ${category === id && !search ? 'border-cafe-secondary bg-cafe-secondary text-white shadow-[0_5px_18px_rgba(223,34,40,0.24)]' : 'border-cafe-border bg-white text-[#66594d] hover:border-cafe-secondary hover:bg-cafe-secondary hover:text-white dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text dark:hover:border-cafe-secondary dark:hover:bg-cafe-secondary'}`}
                         >
                             {label}
                         </button>
@@ -68,26 +48,26 @@ export default function Menu() {
                 </div>
                 {search && (
                     <p className="mb-5 text-center text-sm">
-                        Results for “{search}”{' '}
+                        Hasil untuk “{search}”{' '}
                         <button
                             type="button"
                             onClick={() => setSearch('')}
-                            className="ml-2 text-[#e8281a] underline dark:text-[#ff887b]"
+                            className="ml-2 text-cafe-secondary-dark underline dark:text-cafe-secondary-light"
                         >
-                            Clear
+                            Hapus
                         </button>
                     </p>
                 )}
                 {visible.length === 0 && (
-                    <p className="py-10 text-center text-gray-500 dark:text-[#c0c5ca]">
-                        No menu items found.
+                    <p className="py-10 text-center text-gray-500 dark:text-cafe-dark-muted">
+                        Menu tidak ditemukan.
                     </p>
                 )}
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {visible.map((item) => (
                         <article
                             key={item.title}
-                            className="group overflow-hidden rounded-[18px] bg-white shadow-[0_4px_22px_rgba(0,0,0,0.07)] transition hover:-translate-y-2 hover:shadow-xl dark:bg-[#292d31]"
+                            className="group overflow-hidden rounded-[18px] bg-white shadow-[0_4px_22px_rgba(77,48,4,0.08)] transition hover:-translate-y-2 hover:shadow-xl dark:bg-cafe-dark-card"
                         >
                             <div className="relative overflow-hidden">
                                 <button
@@ -101,14 +81,6 @@ export default function Menu() {
                                         className="h-[215px] w-full object-cover transition duration-500 group-hover:scale-[1.09]"
                                     />
                                 </button>
-                                {badges[item.category] && (
-                                    <span
-                                        className={`absolute left-[13px] top-[13px] rounded-[7px] px-[11px] py-[3px] text-[0.7rem] font-bold ${badges[item.category][1]}`}
-                                    >
-                                        <i className="fas fa-star mr-1" />
-                                        {badges[item.category][0]}
-                                    </span>
-                                )}
                                 <button
                                     type="button"
                                     aria-label={`${favorites.includes(item.title) ? 'Remove' : 'Add'} ${item.title} ${favorites.includes(item.title) ? 'from' : 'to'} favorites`}
@@ -120,7 +92,7 @@ export default function Menu() {
                                                 : [...current, item.title],
                                         )
                                     }
-                                    className={`absolute right-[13px] top-[13px] h-[33px] w-[33px] rounded-full bg-white shadow ${favorites.includes(item.title) ? 'text-[#e8281a]' : 'text-[#ccc]'}`}
+                                    className={`absolute right-[13px] top-[13px] h-[33px] w-[33px] rounded-full bg-white shadow ${favorites.includes(item.title) ? 'text-cafe-secondary-dark' : 'text-[#ccc]'}`}
                                 >
                                     <i
                                         className={`${favorites.includes(item.title) ? 'fas' : 'far'} fa-heart`}
@@ -128,24 +100,26 @@ export default function Menu() {
                                 </button>
                             </div>
                             <div className="p-[18px]">
-                                <p className="mb-[5px] text-[0.7rem] font-semibold uppercase tracking-wider text-[#f6a623]">
+                                <p className="mb-[5px] text-[0.7rem] font-semibold uppercase tracking-wider text-cafe-earth dark:text-cafe-tan">
                                     {item.label}
                                 </p>
-                                <h3 className="mb-[5px] font-['Playfair_Display',serif] text-[1.05rem] font-bold text-[#1a1a1a] dark:text-[#f5f2ee]">
+                                <h3 className="mb-[5px] font-['Playfair_Display',serif] text-[1.05rem] font-bold text-cafe-primary dark:text-cafe-dark-text">
                                     {item.title}
                                 </h3>
-                                <p className="mb-[13px] text-[0.78rem] leading-normal text-[#aaa] dark:text-[#c0c5ca]">
-                                    {summaries[item.category]}
+                                <p className="mb-[13px] text-[0.78rem] leading-normal text-[#aaa] dark:text-cafe-dark-muted">
+                                    {item.description}
                                 </p>
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <strong className="font-['Playfair_Display',serif] text-xl font-extrabold text-[#e8281a] dark:text-[#ff887b]">
-                                            {item.price}
+                                        <strong className="font-['Playfair_Display',serif] text-xl font-extrabold text-cafe-secondary-dark dark:text-cafe-secondary-light">
+                                            ¥{item.price.toLocaleString('ja-JP')}
                                         </strong>{' '}
                                         {item.old && (
-                                            <del className="text-xs text-[#ccc]">{item.old}</del>
+                                            <del className="text-xs text-[#ccc]">
+                                                ¥{item.old.toLocaleString('ja-JP')}
+                                            </del>
                                         )}
-                                        <p className="text-[0.73rem] text-[#f6a623]">
+                                        <p className="text-[0.73rem] text-cafe-earth dark:text-cafe-tan">
                                             ★★★★★{' '}
                                             <span className="text-[#bbb]">({item.reviews})</span>
                                         </p>
@@ -154,7 +128,7 @@ export default function Menu() {
                                         type="button"
                                         onClick={() => open(item)}
                                         aria-label={`View ${item.title}`}
-                                        className="h-9 w-9 rounded-full bg-gradient-to-br from-[#e8281a] to-[#c01e12] text-white shadow-[0_4px_11px_rgba(232,40,26,0.28)]"
+                                        className="h-9 w-9 rounded-full bg-gradient-to-br from-cafe-secondary to-cafe-secondary-dark text-white shadow-[0_4px_11px_rgba(223,34,40,0.28)]"
                                     >
                                         <i className="fas fa-plus" />
                                     </button>
@@ -173,7 +147,7 @@ export default function Menu() {
                         }}
                     >
                         <i className="fas fa-th-large" />
-                        View Full Menu
+                        Lihat semua pilihan unggulan
                     </a>
                 </div>
                 <Modal
@@ -190,26 +164,26 @@ export default function Menu() {
                                 alt={selected.title}
                             />
                             <div className="px-[30px] py-[34px]">
-                                <p className="mb-[7px] text-[0.7rem] font-bold uppercase tracking-wider text-[#f6a623]">
+                                <p className="mb-[7px] text-[0.7rem] font-bold uppercase tracking-wider text-cafe-earth dark:text-cafe-tan">
                                     {selected.label}
                                 </p>
-                                <h2 className="mb-[9px] pr-8 font-['Playfair_Display',serif] text-[1.7rem] font-black text-[#1a1a1a] dark:text-[#f5f2ee]">
+                                <h2 className="mb-[9px] pr-8 font-['Playfair_Display',serif] text-[1.7rem] font-black text-cafe-primary dark:text-cafe-dark-text">
                                     {selected.title}
                                 </h2>
-                                <p className="mb-[14px] text-[0.88rem] text-[#f6a623]">
+                                <p className="mb-[14px] text-[0.88rem] text-cafe-earth dark:text-cafe-tan">
                                     ★★★★★{' '}
                                     <span className="text-[0.78rem] text-[#bbb]">
                                         {selected.rating} ({selected.reviews} reviews)
                                     </span>
                                 </p>
-                                <p className="mb-[18px] text-[0.88rem] leading-[1.8] text-[#777] dark:text-[#c0c5ca]">
+                                <p className="mb-[18px] text-[0.88rem] leading-[1.8] text-[#777] dark:text-cafe-dark-muted">
                                     {selected.description}
                                 </p>
-                                <p className="mb-[14px] font-['Playfair_Display',serif] text-[1.9rem] font-black text-[#e8281a] dark:text-[#ff887b]">
-                                    {selected.price}{' '}
+                                <p className="mb-[14px] font-['Playfair_Display',serif] text-[1.9rem] font-black text-cafe-secondary-dark dark:text-cafe-secondary-light">
+                                    ¥{selected.price.toLocaleString('ja-JP')}{' '}
                                     {selected.old && (
                                         <del className="text-[0.95rem] font-normal text-[#ccc]">
-                                            {selected.old}
+                                            ¥{selected.old.toLocaleString('ja-JP')}
                                         </del>
                                     )}
                                 </p>
@@ -221,9 +195,9 @@ export default function Menu() {
                                     ].map(([value, label]) => (
                                         <div
                                             key={label}
-                                            className="rounded-[9px] bg-[#f9f5f0] px-[14px] py-[9px] text-center dark:bg-[#17191c]"
+                                            className="rounded-[9px] bg-cafe-surface px-[14px] py-[9px] text-center dark:bg-cafe-dark"
                                         >
-                                            <strong className="block text-[0.92rem] text-[#1a1a1a] dark:text-[#f5f2ee]">
+                                            <strong className="block text-[0.92rem] text-cafe-primary dark:text-cafe-dark-text">
                                                 {value}
                                             </strong>
                                             <span className="text-[0.68rem] text-[#bbb]">
@@ -237,7 +211,7 @@ export default function Menu() {
                                         type="button"
                                         aria-label="Decrease quantity"
                                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                                        className="h-[34px] w-[34px] rounded-full border-2 border-[#e8281a] font-bold text-[#e8281a] hover:bg-[#e8281a] hover:text-white dark:text-[#ff887b] dark:hover:text-white"
+                                        className="h-[34px] w-[34px] rounded-full border-2 border-cafe-secondary font-bold text-cafe-secondary-dark hover:bg-cafe-secondary hover:text-white dark:text-cafe-secondary-light dark:hover:text-white"
                                     >
                                         −
                                     </button>
@@ -248,7 +222,7 @@ export default function Menu() {
                                         type="button"
                                         aria-label="Increase quantity"
                                         onClick={() => setQuantity((q) => q + 1)}
-                                        className="h-[34px] w-[34px] rounded-full border-2 border-[#e8281a] font-bold text-[#e8281a] hover:bg-[#e8281a] hover:text-white dark:text-[#ff887b] dark:hover:text-white"
+                                        className="h-[34px] w-[34px] rounded-full border-2 border-cafe-secondary font-bold text-cafe-secondary-dark hover:bg-cafe-secondary hover:text-white dark:text-cafe-secondary-light dark:hover:text-white"
                                     >
                                         +
                                     </button>
@@ -258,7 +232,7 @@ export default function Menu() {
                                     {selected.tags.map((tag) => (
                                         <span
                                             key={tag}
-                                            className="rounded-full bg-[#f6a623]/10 px-[11px] py-[3px] text-[0.73rem] font-semibold"
+                                            className="rounded-full bg-cafe-earth/10 px-[11px] py-[3px] text-[0.73rem] font-semibold"
                                         >
                                             {tag}
                                         </span>
@@ -270,12 +244,12 @@ export default function Menu() {
                                         setCartCount((count) => count + quantity);
                                         setSelected(null);
                                     }}
-                                    className="flex w-full items-center justify-center gap-[9px] rounded-xl bg-gradient-to-br from-[#e8281a] to-[#c01e12] p-[15px] font-bold text-white"
+                                    className="flex w-full items-center justify-center gap-[9px] rounded-xl bg-gradient-to-br from-cafe-secondary to-cafe-secondary-dark p-[15px] font-bold text-white"
                                 >
                                     <i className="fas fa-shopping-cart" />
                                     Add to Cart
                                 </button>
-                                <p className="mt-2 text-xs text-gray-500 dark:text-[#c0c5ca]">
+                                <p className="mt-2 text-xs text-gray-500 dark:text-cafe-dark-muted">
                                     Cart count is stored only while this page is open.
                                 </p>
                             </div>

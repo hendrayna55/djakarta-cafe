@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SHVariabel;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -29,11 +30,13 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $shVariabel = SHVariabel::orderBy('code')->get();
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
             ],
+            'sh_variabel' => $shVariabel,
         ];
     }
 }

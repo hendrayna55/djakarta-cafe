@@ -9,7 +9,7 @@ import Footer from './Footer';
 export default function FrontEndLayout({ children, title }) {
     const { sh_variabel = [] } = usePage().props;
     const description = sh_variabel.find((item) => item.code === 'deskripsi_aplikasi')?.value ?? '';
-    const logo = sh_variabel.find((item) => item.code === 'logo_aplikasi')?.value ?? '';
+    const logo = sh_variabel.find((item) => item.code === 'logo_aplikasi')?.value ?? 'apps-logo.jpg';
     const [searchOpen, setSearchOpen] = useState(false);
     const [category, setCategory] = useState('all');
     const [search, setSearch] = useState('');
@@ -40,11 +40,11 @@ export default function FrontEndLayout({ children, title }) {
                     <link
                         rel="icon"
                         type="image/png"
-                        href={`/website-resource/backend/images/logo/${logo}`}
+                        href={`/website-resource/${logo}`}
                     />
                 )}
             </Head>
-            <div className="min-h-screen bg-white font-['Poppins',sans-serif] text-[#444] dark:bg-[#17191c] dark:text-[#e8e4df]">
+            <div className="min-h-screen bg-white font-['Poppins',sans-serif] text-[#444] dark:bg-cafe-dark dark:text-cafe-dark-text">
                 <Topbar />
                 <Navbar />
                 <main>{children}</main>
@@ -52,7 +52,7 @@ export default function FrontEndLayout({ children, title }) {
                 <a
                     href="#hero"
                     aria-label="Back to top"
-                    className="fixed bottom-20 right-4 z-30 flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#e8281a] text-white shadow-lg hover:bg-[#bd1e13]"
+                    className="fixed bottom-20 right-4 z-30 flex h-11 w-11 items-center justify-center rounded-[10px] bg-cafe-secondary text-white shadow-lg hover:bg-cafe-secondary-dark"
                 >
                     <i className="fas fa-chevron-up" />
                 </a>
