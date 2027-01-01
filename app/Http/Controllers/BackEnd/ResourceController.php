@@ -4,6 +4,7 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Http\Controllers\Controller;
 use App\Support\Uploads;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,7 +28,7 @@ abstract class ResourceController extends Controller
         $resource = $this->resource();
         [$column, $direction] = $resource['order'] ?? ['sort_order', 'asc'];
 
-        $records = $resource['model']::query()
+        $records = $this->query($resource)
             ->with($resource['with'] ?? [])
             ->orderBy($column, $direction)
             ->orderBy('id')
@@ -52,7 +53,7 @@ abstract class ResourceController extends Controller
     {
         $resource = $this->resource();
 
-        $this->save($request, $resource, new $resource['model']);
+        $this->save($request, $resource, $this->newRecord($resource));
 
         return back();
     }
@@ -61,7 +62,7 @@ abstract class ResourceController extends Controller
     {
         $resource = $this->resource($id);
 
-        $this->save($request, $resource, $resource['model']::findOrFail($id));
+        $this->save($request, $resource, $this->query($resource)->findOrFail($id));
 
         return back();
     }
@@ -69,9 +70,20 @@ abstract class ResourceController extends Controller
     public function destroy(int $id): RedirectResponse
     {
         // Soft delete: data terkait dan file gambarnya tetap disimpan
-        $this->resource()['model']::findOrFail($id)->delete();
+        $this->query($this->resource())->findOrFail($id)->delete();
 
         return back();
+    }
+
+    /** Data yang boleh ditampilkan, diubah, dan dihapus oleh menu ini. */
+    protected function query(array $resource): Builder
+    {
+        return $resource['model']::query();
+    }
+
+    protected function newRecord(array $resource): Model
+    {
+        return new $resource['model'];
     }
 
     protected function toRow(Model $record): array

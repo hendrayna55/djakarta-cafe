@@ -110,7 +110,7 @@ function RecordForm({ resourceKey, singular, fields, record, onClose }) {
                     </DialogTitle>
                     <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
                         <div className="flex-1 space-y-5 overflow-y-auto px-6 pb-6">
-                            {fields.map((field) => (
+                            {fields.filter((field) => record || !field.editOnly).map((field) => (
                                 <FormField
                                     key={field.name}
                                     {...resolveField(field, form.data)}
@@ -156,7 +156,7 @@ function DeleteDialog({ resourceKey, record, onClose }) {
                 <DialogPanel className={`${card} w-full max-w-sm p-7 text-center text-cafe-primary dark:text-cafe-dark-text`}>
                     <DialogTitle className={`${heading} text-xl`}>Hapus data ini?</DialogTitle>
                     <p className={`mt-2 text-sm ${muted}`}>
-                        {record.title ?? record.name} akan dihapus dari website.
+                        {record.title ?? record.name} akan dihapus.
                     </p>
                     <div className="mt-6 flex justify-center gap-3">
                         <button type="button" onClick={onClose} className={secondaryButton}>

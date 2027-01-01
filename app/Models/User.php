@@ -15,6 +15,17 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, Trackable;
 
+    public const ROLE_SUPERADMIN = 1;
+
+    public const ROLE_ADMIN = 2;
+
+    public const ROLE_STAFF = 3;
+
+    public const ROLE_MEMBER = 4;
+
+    /** Password awal akun yang dibuat lewat portal. */
+    public const DEFAULT_PASSWORD = 'djakartacafe';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -65,6 +76,38 @@ class User extends Authenticatable
 
         $this->attributes['first_name'] = $parts[0] ?? '';
         $this->attributes['last_name'] = $parts[1] ?? null;
+    }
+
+    /** Akun yang daftar lewat Google belum punya password. */
+    public function hasPassword(): bool
+    {
+        return filled($this->password);
+    }
+
+    /** Role dengan angka lebih kecil selalu mendapat akses role di bawahnya. */
+    public function hasAccess(int $role): bool
+    {
+        return (int) $this->role >= self::ROLE_SUPERADMIN && (int) $this->role <= $role;
+    }
+
+    /**
+     * Role yang boleh dikelola: hanya yang berada di bawah role sendiri,
+     * sehingga akun superadmin tidak bisa dikelola siapa pun.
+     *
+     * @return list<int>
+     */
+    public function manageableRoles(): array
+    {
+        $role = (int) $this->role;
+
+        if ($role < self::ROLE_SUPERADMIN) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            [self::ROLE_ADMIN, self::ROLE_STAFF, self::ROLE_MEMBER],
+            fn (int $target) => $target > $role,
+        ));
     }
 
     public function socialites(): HasMany

@@ -4,6 +4,7 @@ import { card, muted, primaryButton, secondaryButton } from '@/Components/Portal
 import PortalLayout from '@/Layouts/Portal/PortalLayout';
 import CheckPanel from './Sections/CheckPanel';
 import OrderCard from './Sections/OrderCard';
+import OrderSearch from './Sections/OrderSearch';
 import OrderTable from './Sections/OrderTable';
 
 const views = [
@@ -19,7 +20,7 @@ const layouts = [
     { id: 'table', label: 'Tampilan tabel', icon: 'fa-table' },
 ];
 
-export default function Orders({ orders, view, counts, check, checked, paymentMethods }) {
+export default function Orders({ orders, view, counts, check, search, checked, paymentMethods }) {
     const { errors } = usePage().props;
     const [layout, setLayout] = useState(
         () => window.localStorage.getItem('order-layout') ?? 'card',
@@ -50,6 +51,8 @@ export default function Orders({ orders, view, counts, check, checked, paymentMe
                 paymentMethods={paymentMethods}
             />
 
+            <OrderSearch key={search} view={view} search={search} total={orders.length} />
+
             {error && (
                 <p
                     role="alert"
@@ -61,22 +64,26 @@ export default function Orders({ orders, view, counts, check, checked, paymentMe
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
-                    {views.map((item) => (
-                        <button
-                            key={item.id}
-                            type="button"
-                            aria-pressed={view === item.id}
-                            onClick={() =>
-                                router.get(route('portal.orders.index'), { view: item.id })
-                            }
-                            className={view === item.id ? primaryButton : secondaryButton}
-                        >
-                            {item.label}
-                            <span className="rounded-full bg-black/10 px-2 text-xs dark:bg-white/15">
-                                {counts[item.id]}
-                            </span>
-                        </button>
-                    ))}
+                    {views.map((item) => {
+                        const active = !search && view === item.id;
+
+                        return (
+                            <button
+                                key={item.id}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() =>
+                                    router.get(route('portal.orders.index'), { view: item.id })
+                                }
+                                className={active ? primaryButton : secondaryButton}
+                            >
+                                {item.label}
+                                <span className="rounded-full bg-black/10 px-2 text-xs dark:bg-white/15">
+                                    {counts[item.id]}
+                                </span>
+                            </button>
+                        );
+                    })}
                 </div>
                 <div role="group" aria-label="Tampilan pesanan" className="flex gap-2">
                     {layouts.map((item) => (
@@ -96,7 +103,7 @@ export default function Orders({ orders, view, counts, check, checked, paymentMe
 
             {orders.length === 0 ? (
                 <p className={`${card} mt-5 px-5 py-14 text-center text-sm ${muted}`}>
-                    Belum ada pesanan.
+                    {search ? 'Pesanan tidak ditemukan.' : 'Belum ada pesanan.'}
                 </p>
             ) : layout === 'table' ? (
                 <OrderTable orders={orders} paymentMethods={paymentMethods} />

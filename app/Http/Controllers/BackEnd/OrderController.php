@@ -26,8 +26,10 @@ class OrderController extends Controller
 
         $view = in_array($request->query('view'), self::VIEWS, true) ? $request->query('view') : 'waiting';
         $check = substr(preg_replace('/\D/', '', (string) $request->query('check')), 0, 4);
+        $search = substr(preg_replace('/\D/', '', (string) $request->query('search')), 0, 14);
 
-        $orders = $this->viewQuery($view)
+        // Pencarian kode order mencakup semua status, tidak terbatas pada tab aktif
+        $orders = ($search === '' ? $this->viewQuery($view) : Order::where('code', 'like', "%{$search}%"))
             ->with('items')
             ->latest('id')
             ->take(100)
@@ -44,6 +46,7 @@ class OrderController extends Controller
             'counts' => collect(self::VIEWS)
                 ->mapWithKeys(fn (string $name) => [$name => $this->viewQuery($name)->count()]),
             'check' => $check,
+            'search' => $search,
             'checked' => $checked ? $this->present($checked) : null,
             'paymentMethods' => Order::PAYMENT_METHODS,
         ]);

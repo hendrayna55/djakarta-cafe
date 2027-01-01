@@ -65,8 +65,10 @@ class SettingController extends Controller
         return back();
     }
 
-    public function account(): Response
+    public function account(Request $request): Response
     {
-        return Inertia::render('Portal/Settings/Account');
+        return Inertia::render('Portal/Settings/Account', [
+            'hasPassword' => $request->user()->hasPassword(),
+        ]);
     }
 }

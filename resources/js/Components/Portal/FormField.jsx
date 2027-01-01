@@ -194,6 +194,7 @@ export default function FormField({ field, value, onChange, errors = {}, current
             <input
                 id={name}
                 type={type}
+                autoComplete={type === 'password' ? 'new-password' : undefined}
                 step={step}
                 value={value}
                 disabled={disabled}

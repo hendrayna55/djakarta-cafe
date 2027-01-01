@@ -4,28 +4,34 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { heading, muted } from '@/Components/Portal/styles';
 
+// "maxRole": role paling rendah yang boleh melihat (1 superadmin, 2 admin, 3 staff)
 const menus = [
     { label: 'Dashboard', icon: 'fa-th-large', route: 'portal.index' },
     { label: 'Profile', icon: 'fa-user-circle', route: 'portal.profile.edit' },
-    { label: 'Pesanan', icon: 'fa-receipt', route: 'portal.orders.index' },
-    { section: 'Menu kafe' },
-    { label: 'Kategori FnB', icon: 'fa-tags', route: 'portal.product-categories.index' },
-    { label: 'Data FnB', icon: 'fa-utensils', route: 'portal.products.index' },
-    { section: 'Konten' },
-    { label: 'Galeri', icon: 'fa-images', route: 'portal.gallery.index' },
-    { label: 'Tim', icon: 'fa-users', route: 'portal.team.index' },
-    { label: 'Testimoni', icon: 'fa-comment-dots', route: 'portal.testimonials.index' },
-    { label: 'Sejarah', icon: 'fa-history', route: 'portal.histories.index' },
-    { label: 'Kategori Blog', icon: 'fa-folder-open', route: 'portal.post-categories.index' },
-    { label: 'Blog', icon: 'fa-newspaper', route: 'portal.posts.index' },
+    { label: 'Pesanan', icon: 'fa-receipt', route: 'portal.orders.index', maxRole: 3 },
+    { section: 'Menu kafe', maxRole: 3 },
+    { label: 'Kategori FnB', icon: 'fa-tags', route: 'portal.product-categories.index', maxRole: 3 },
+    { label: 'Data FnB', icon: 'fa-utensils', route: 'portal.products.index', maxRole: 3 },
+    { section: 'Konten', maxRole: 3 },
+    { label: 'Galeri', icon: 'fa-images', route: 'portal.gallery.index', maxRole: 3 },
+    { label: 'Tim', icon: 'fa-users', route: 'portal.team.index', maxRole: 3 },
+    { label: 'Testimoni', icon: 'fa-comment-dots', route: 'portal.testimonials.index', maxRole: 3 },
+    { label: 'Sejarah', icon: 'fa-history', route: 'portal.histories.index', maxRole: 3 },
+    { label: 'Kategori Blog', icon: 'fa-folder-open', route: 'portal.post-categories.index', maxRole: 3 },
+    { label: 'Blog', icon: 'fa-newspaper', route: 'portal.posts.index', maxRole: 3 },
+    // "manages": hanya tampil jika akun boleh mengelola role tersebut
+    { section: 'Pengguna', manages: [2, 3, 4] },
+    { label: 'Data Admin', icon: 'fa-user-shield', route: 'portal.users.admins.index', manages: [2] },
+    { label: 'Data Staff', icon: 'fa-user-tie', route: 'portal.users.staff.index', manages: [3] },
+    { label: 'Data Member', icon: 'fa-user-friends', route: 'portal.users.members.index', manages: [4] },
     { section: 'Sistem' },
-    { label: 'Riwayat Data', icon: 'fa-clipboard-list', route: 'portal.data-histories.index' },
-    { label: 'Variabel', icon: 'fa-sliders-h', route: 'portal.variables.index' },
+    { label: 'Riwayat Data', icon: 'fa-clipboard-list', route: 'portal.data-histories.index', maxRole: 2 },
+    { label: 'Variabel', icon: 'fa-sliders-h', route: 'portal.variables.index', maxRole: 1 },
     {
         label: 'Setting',
         icon: 'fa-cog',
         children: [
-            { label: 'Aplikasi', route: 'portal.settings.application' },
+            { label: 'Aplikasi', route: 'portal.settings.application', maxRole: 2 },
             { label: 'Akun', route: 'portal.settings.account' },
         ],
     },
@@ -82,6 +88,14 @@ export default function PortalLayout({ title, description, actions, children }) 
     const appName = value('nama_aplikasi') || 'Djakarta Cafe';
     const logo = value('logo_aplikasi') || 'apps-logo.jpg';
     const closeSidebar = () => setSidebarOpen(false);
+    const canSee = (menu) =>
+        (!menu.maxRole || Number(auth.user.role) <= menu.maxRole) &&
+        (!menu.manages || menu.manages.some((role) => auth.manageableRoles.includes(role)));
+    const visibleMenus = menus
+        .filter(canSee)
+        .map((menu) =>
+            menu.children ? { ...menu, children: menu.children.filter(canSee) } : menu,
+        );
 
     return (
         <div className="min-h-screen bg-cafe-surface font-['Poppins',sans-serif] text-cafe-primary dark:bg-cafe-dark dark:text-cafe-dark-text">
@@ -120,7 +134,7 @@ export default function PortalLayout({ title, description, actions, children }) 
                 </Link>
 
                 <nav aria-label="Menu portal" className="mt-3 flex-1 space-y-1 overflow-y-auto pr-1">
-                    {menus.map((menu) => {
+                    {visibleMenus.map((menu) => {
                         if (menu.section) {
                             return (
                                 <p

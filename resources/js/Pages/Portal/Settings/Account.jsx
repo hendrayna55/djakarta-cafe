@@ -4,15 +4,21 @@ import { card, heading, muted, primaryButton, secondaryButton } from '@/Componen
 import { useAlert } from '@/Contexts/Global/AlertContext';
 import PortalLayout from '@/Layouts/Portal/PortalLayout';
 
-const passwordFields = [
-    { name: 'current_password', label: 'Password saat ini', type: 'password' },
+const newPasswordFields = [
     { name: 'password', label: 'Password baru', type: 'password' },
     { name: 'password_confirmation', label: 'Ulangi password baru', type: 'password' },
 ];
 
-function PasswordForm() {
+const currentPasswordField = {
+    name: 'current_password',
+    label: 'Password saat ini',
+    type: 'password',
+};
+
+function PasswordForm({ hasPassword }) {
     const { showAlert } = useAlert();
     const form = useForm({ current_password: '', password: '', password_confirmation: '' });
+    const fields = hasPassword ? [currentPasswordField, ...newPasswordFields] : newPasswordFields;
 
     const submit = (event) => {
         event.preventDefault();
@@ -21,15 +27,27 @@ function PasswordForm() {
             errorBag: 'updatePassword',
             onSuccess: () => {
                 form.reset();
-                showAlert('Password berhasil diganti.', { type: 'success' });
+                showAlert(
+                    hasPassword ? 'Password berhasil diganti.' : 'Password berhasil dibuat.',
+                    { type: 'success' },
+                );
             },
         });
     };
 
     return (
         <form onSubmit={submit} className={`${card} space-y-5 p-7`}>
-            <h2 className={`${heading} text-xl`}>Ganti password</h2>
-            {passwordFields.map((field) => (
+            <div>
+                <h2 className={`${heading} text-xl`}>
+                    {hasPassword ? 'Ganti password' : 'Buat password'}
+                </h2>
+                {!hasPassword && (
+                    <p className={`mt-1 text-sm ${muted}`}>
+                        Anda masuk dengan Google. Buat password agar bisa juga masuk dengan email.
+                    </p>
+                )}
+            </div>
+            {fields.map((field) => (
                 <FormField
                     key={field.name}
                     field={field}
@@ -45,7 +63,7 @@ function PasswordForm() {
     );
 }
 
-function DeleteAccountForm() {
+function DeleteAccountForm({ hasPassword }) {
     const form = useForm({ password: '' });
 
     const submit = (event) => {
@@ -63,12 +81,22 @@ function DeleteAccountForm() {
                     Akun yang dihapus tidak dapat dikembalikan.
                 </p>
             </div>
-            <FormField
-                field={{ name: 'password', label: 'Konfirmasi dengan password', type: 'password' }}
-                value={form.data.password}
-                onChange={(value) => form.setData('password', value)}
-                errors={form.errors}
-            />
+            {hasPassword ? (
+                <FormField
+                    field={{
+                        name: 'password',
+                        label: 'Konfirmasi dengan password',
+                        type: 'password',
+                    }}
+                    value={form.data.password}
+                    onChange={(value) => form.setData('password', value)}
+                    errors={form.errors}
+                />
+            ) : (
+                <p className={`text-sm ${muted}`}>
+                    Buat password terlebih dahulu untuk bisa menghapus akun.
+                </p>
+            )}
             <button
                 type="submit"
                 disabled={form.processing || !form.data.password}
@@ -81,12 +109,12 @@ function DeleteAccountForm() {
     );
 }
 
-export default function Account() {
+export default function Account({ hasPassword }) {
     return (
         <PortalLayout title="Setting Akun" description="Keamanan dan pengelolaan akun Anda.">
             <div className="grid items-start gap-6 lg:grid-cols-2">
-                <PasswordForm />
-                <DeleteAccountForm />
+                <PasswordForm hasPassword={hasPassword} />
+                <DeleteAccountForm hasPassword={hasPassword} />
             </div>
         </PortalLayout>
     );

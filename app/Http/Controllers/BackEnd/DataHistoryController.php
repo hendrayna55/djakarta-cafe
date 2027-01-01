@@ -4,6 +4,9 @@ namespace App\Http\Controllers\BackEnd;
 
 use App\Http\Controllers\Controller;
 use App\Models\DataHistory;
+use App\Models\Socialite;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -45,6 +48,7 @@ class DataHistoryController extends Controller
         ]);
 
         $histories = DataHistory::with('creator')
+            ->tap(fn (Builder $query) => $this->hideRestrictedAccounts($query, $request->user()))
             ->when($filters['table'] ?? null, fn ($query, $table) => $query->where('table_name', $table))
             ->when($filters['action'] ?? null, fn ($query, $action) => $query->where('action', $action))
             ->when($filters['record_id'] ?? null, fn ($query, $id) => $query->where('record_id', $id))
@@ -70,6 +74,30 @@ class DataHistoryController extends Controller
             'tables' => self::TABLE_LABELS,
             'actions' => self::ACTION_LABELS,
         ]);
+    }
+
+    /**
+     * Selain superadmin, riwayat akun hanya terlihat untuk akun sendiri
+     * dan akun dengan role yang boleh dikelola.
+     */
+    private function hideRestrictedAccounts(Builder $query, User $viewer): void
+    {
+        if ((int) $viewer->role === User::ROLE_SUPERADMIN) {
+            return;
+        }
+
+        $userIds = User::withTrashed()
+            ->select('id')
+            ->where(fn (Builder $users) => $users
+                ->whereIn('role', $viewer->manageableRoles())
+                ->orWhere('id', $viewer->id));
+
+        $socialiteIds = Socialite::withTrashed()->select('id')->whereIn('user_id', $userIds);
+
+        $query->where(fn (Builder $histories) => $histories
+            ->whereNotIn('table_name', ['users', 'socialites'])
+            ->orWhere(fn (Builder $users) => $users->where('table_name', 'users')->whereIn('record_id', $userIds))
+            ->orWhere(fn (Builder $social) => $social->where('table_name', 'socialites')->whereIn('record_id', $socialiteIds)));
     }
 
     /** Daftar kolom yang berubah beserta nilai lama dan barunya. */

@@ -22,6 +22,38 @@ test('password can be updated', function () {
     $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
 });
 
+test('users without a password can create one', function () {
+    $user = User::factory()->create(['password' => null]);
+
+    $response = $this
+        ->actingAs($user)
+        ->from('/portal/settings/account')
+        ->put('/password', [
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ]);
+
+    $response
+        ->assertSessionHasNoErrors()
+        ->assertRedirect('/portal/settings/account');
+
+    $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
+});
+
+test('current password is required once a password exists', function () {
+    $user = User::factory()->create();
+
+    $this
+        ->actingAs($user)
+        ->put('/password', [
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])
+        ->assertSessionHasErrors('current_password');
+
+    $this->assertTrue(Hash::check('password', $user->refresh()->password));
+});
+
 test('correct password must be provided to update password', function () {
     $user = User::factory()->create();
 

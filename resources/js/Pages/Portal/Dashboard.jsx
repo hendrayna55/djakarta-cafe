@@ -42,53 +42,59 @@ export default function Dashboard({ stats, categories, latestProducts, isOpen, p
                     Selamat datang kembali
                 </p>
                 <h2 className={`${heading} mt-1 text-3xl`}>{auth.user.name}</h2>
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                    <button
-                        type="button"
-                        role="switch"
-                        aria-checked={isOpen}
-                        onClick={toggleStatus}
-                        className="flex items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-5 text-sm font-semibold transition hover:bg-white/20"
-                    >
-                        <span className={`flex h-7 w-12 rounded-full p-1 transition ${isOpen ? 'bg-emerald-500' : 'bg-stone-500'}`}>
-                            <span className={`h-5 w-5 rounded-full bg-white transition ${isOpen ? 'translate-x-5' : ''}`} />
-                        </span>
-                        Kafe sedang {isOpen ? 'buka' : 'tutup'}
-                    </button>
-                    <Link href={route('portal.settings.application')} className="text-sm font-semibold text-cafe-tan hover:text-white">
-                        Atur isi landing page <i className="fas fa-arrow-right ml-1" aria-hidden="true" />
-                    </Link>
-                </div>
+                {isOpen !== null && (
+                    <div className="mt-6 flex flex-wrap items-center gap-4">
+                        <button
+                            type="button"
+                            role="switch"
+                            aria-checked={isOpen}
+                            onClick={toggleStatus}
+                            className="flex items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-5 text-sm font-semibold transition hover:bg-white/20"
+                        >
+                            <span className={`flex h-7 w-12 rounded-full p-1 transition ${isOpen ? 'bg-emerald-500' : 'bg-stone-500'}`}>
+                                <span className={`h-5 w-5 rounded-full bg-white transition ${isOpen ? 'translate-x-5' : ''}`} />
+                            </span>
+                            Kafe sedang {isOpen ? 'buka' : 'tutup'}
+                        </button>
+                        <Link href={route('portal.settings.application')} className="text-sm font-semibold text-cafe-tan hover:text-white">
+                            Atur isi landing page <i className="fas fa-arrow-right ml-1" aria-hidden="true" />
+                        </Link>
+                    </div>
+                )}
             </section>
 
-            <Link
-                href={route('portal.orders.index')}
-                className={`${card} mt-6 flex items-center justify-between gap-4 p-5 transition hover:shadow-xl`}
-            >
-                <span className="flex items-center gap-3 text-sm font-semibold">
-                    <i className="fas fa-receipt text-lg text-cafe-secondary" aria-hidden="true" />
-                    {pendingOrders} pesanan menunggu konfirmasi
-                </span>
-                <i className="fas fa-arrow-right text-cafe-secondary" aria-hidden="true" />
-            </Link>
+            {pendingOrders !== null && (
+                <Link
+                    href={route('portal.orders.index')}
+                    className={`${card} mt-6 flex items-center justify-between gap-4 p-5 transition hover:shadow-xl`}
+                >
+                    <span className="flex items-center gap-3 text-sm font-semibold">
+                        <i className="fas fa-receipt text-lg text-cafe-secondary" aria-hidden="true" />
+                        {pendingOrders} pesanan menunggu konfirmasi
+                    </span>
+                    <i className="fas fa-arrow-right text-cafe-secondary" aria-hidden="true" />
+                </Link>
+            )}
 
-            <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-                {statCards.map((stat) => (
-                    <Link
-                        key={stat.key}
-                        href={route(`portal.${stat.key}.index`)}
-                        className={`${card} group flex items-center gap-4 p-5 transition hover:-translate-y-1 hover:shadow-xl`}
-                    >
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cafe-surface-soft text-lg text-cafe-secondary transition group-hover:bg-cafe-secondary group-hover:text-white dark:bg-cafe-dark">
-                            <i className={`fas ${stat.icon}`} aria-hidden="true" />
-                        </span>
-                        <span>
-                            <span className={`${heading} block text-3xl`}>{stats[stat.key]}</span>
-                            <span className={`text-xs ${muted}`}>{stat.label}</span>
-                        </span>
-                    </Link>
-                ))}
-            </div>
+            {stats !== null && (
+                <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
+                    {statCards.map((stat) => (
+                        <Link
+                            key={stat.key}
+                            href={route(`portal.${stat.key}.index`)}
+                            className={`${card} group flex items-center gap-4 p-5 transition hover:-translate-y-1 hover:shadow-xl`}
+                        >
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cafe-surface-soft text-lg text-cafe-secondary transition group-hover:bg-cafe-secondary group-hover:text-white dark:bg-cafe-dark">
+                                <i className={`fas ${stat.icon}`} aria-hidden="true" />
+                            </span>
+                            <span>
+                                <span className={`${heading} block text-3xl`}>{stats[stat.key]}</span>
+                                <span className={`text-xs ${muted}`}>{stat.label}</span>
+                            </span>
+                        </Link>
+                    ))}
+                </div>
+            )}
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <section className={`${card} p-6`}>
@@ -130,9 +136,11 @@ export default function Dashboard({ stats, categories, latestProducts, isOpen, p
                             </li>
                         ))}
                     </ul>
-                    <Link href={route('portal.products.index')} className={`${secondaryButton} mt-4`}>
-                        Kelola menu
-                    </Link>
+                    {stats !== null && (
+                        <Link href={route('portal.products.index')} className={`${secondaryButton} mt-4`}>
+                            Kelola menu
+                        </Link>
+                    )}
                 </section>
             </div>
         </PortalLayout>

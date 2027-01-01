@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
+use App\Models\User;
 use App\Support\AppSettings;
 use App\Support\Uploads;
 use Illuminate\Http\RedirectResponse;
@@ -19,20 +20,24 @@ use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
         Order::expireOverdue();
 
+        $user = $request->user();
+        $isStaff = $user->hasAccess(User::ROLE_STAFF);
+
+        // null berarti bagian tersebut tidak boleh dilihat oleh role ini
         return Inertia::render('Portal/Dashboard', [
-            'pendingOrders' => Order::where('status', Order::WAITING)->count(),
-            'stats' => [
+            'pendingOrders' => $isStaff ? Order::where('status', Order::WAITING)->count() : null,
+            'stats' => $isStaff ? [
                 'products' => Product::count(),
                 'product-categories' => ProductCategory::count(),
                 'gallery' => GalleryItem::count(),
                 'team' => TeamMember::count(),
                 'testimonials' => Testimonial::count(),
                 'posts' => Post::count(),
-            ],
+            ] : null,
             'categories' => ProductCategory::withCount('products')
                 ->orderBy('id')
                 ->get(['id', 'name']),
@@ -45,7 +50,9 @@ class DashboardController extends Controller
                     'price' => $product->price,
                     'image' => Uploads::url($product->image),
                 ]),
-            'isOpen' => AppSettings::values()['status_open'] === '1',
+            'isOpen' => $user->hasAccess(User::ROLE_ADMIN)
+                ? AppSettings::values()['status_open'] === '1'
+                : null,
         ]);
     }
 
