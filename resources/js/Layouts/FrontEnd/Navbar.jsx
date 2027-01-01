@@ -14,16 +14,19 @@ const links = [
 ];
 
 export default function Navbar() {
-    const { component } = usePage();
+    const { component, props } = usePage();
     const isHome = component === 'FrontEnd/Home/Welcome';
+    const isOrderPage = component === 'FrontEnd/Order/Order';
+    const isTrackPage = ['FrontEnd/Order/Track', 'FrontEnd/Order/Show'].includes(component);
 
-    const { props, url } = usePage();
+    const auth = props.auth?.user ?? null;
+
     const sh_variabel = props.sh_variabel ?? [];
     const logo = sh_variabel.find((item) => item.code === 'logo_aplikasi')?.value ?? 'apps-logo.jpg';
 
     const [open, setOpen] = useState(false);
     const [active, setActive] = useState('hero');
-    const { setSearchOpen, cartCount } = useHome();
+    const { cartCount } = useHome();
 
     useEffect(() => {
         const update = () => {
@@ -101,25 +104,28 @@ export default function Navbar() {
                             </li>
                         ))}
                     </ul>
-                    <div className="flex items-center gap-4">
-                        {/* {isHome ? (
-                            <button
-                                type="button"
-                                aria-label="Search menu"
-                                className="p-2"
-                                onClick={() => {
-                                    setOpen(false);
-                                    setSearchOpen(true);
-                                }}
+                    <div className="flex flex-wrap items-center gap-3">
+                        {/* Dashboard dan Track Order sengaja tidak setegas Order Now */}
+                        <Link
+                            href={route('order.track')}
+                            onClick={() => setOpen(false)}
+                            aria-current={isTrackPage ? 'page' : undefined}
+                            className={`whitespace-nowrap px-1 py-2 text-[0.84rem] font-semibold underline-offset-4 hover:underline ${isTrackPage ? 'text-cafe-secondary-dark underline dark:text-cafe-secondary-light' : 'text-cafe-primary dark:text-cafe-dark-text'}`}
+                        >
+                            <i className="fas fa-receipt mr-2" aria-hidden="true" />
+                            Track Order
+                        </Link>
+                        {auth && (
+                            <Link
+                                href={route('portal.index')}
+                                className="whitespace-nowrap rounded-lg border border-cafe-primary/30 px-4 py-2 text-[0.84rem] font-semibold text-cafe-primary transition hover:border-cafe-primary hover:bg-cafe-primary hover:text-white dark:border-cafe-dark-border dark:text-cafe-dark-text dark:hover:bg-cafe-dark-card"
                             >
-                                <i className="fas fa-search" />
-                            </button>
-                        ) : (
-                            <a href="#order-search" aria-label="Search menu" className="p-2" onClick={() => setOpen(false)}>
-                                <i className="fas fa-search" />
-                            </a>
-                        )} */}
-                        {url != '/order' && (
+                                <i className="fas fa-th-large mr-2" aria-hidden="true" />
+                                Dashboard
+                            </Link>
+                        )}
+
+                        {!isOrderPage && (
                             <Link
                                 href={route('order.index')}
                                 onClick={() => setOpen(false)}

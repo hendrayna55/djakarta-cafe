@@ -2,13 +2,16 @@ import '../../../css/frontend/all.min.css';
 import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { HomeContext } from '@/Contexts/FrontEnd/HomeContext';
+import { toPlainText } from '@/utils/Global/richText';
 import Navbar from './Navbar';
 import Topbar from './Topbar';
 import Footer from './Footer';
 
 export default function FrontEndLayout({ children, title }) {
     const { sh_variabel = [] } = usePage().props;
-    const description = sh_variabel.find((item) => item.code === 'deskripsi_aplikasi')?.value ?? '';
+    const description = toPlainText(
+        sh_variabel.find((item) => item.code === 'deskripsi_aplikasi')?.value,
+    );
     const logo = sh_variabel.find((item) => item.code === 'logo_aplikasi')?.value ?? 'apps-logo.jpg';
     const [searchOpen, setSearchOpen] = useState(false);
     const [category, setCategory] = useState('all');

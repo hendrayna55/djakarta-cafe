@@ -1,62 +1,91 @@
-import { container, Heading, image, section } from './Shared';
+import { useState } from 'react';
+import { container, Heading, Modal, section, useContent } from './Shared';
 
-const posts = [
-    ['14 Mar', 'Cerita', 'Cerita rasa Indonesia', 'James Writer', 24],
-    ['28 Feb', 'Suasana', 'Secangkir kopi dan waktu bersantai', 'Sarah Grain', 18],
-    ['05 Jan', 'Kabar', 'Kabar dari Djakarta Cafe', 'Chef Marcus', 32],
-];
+const formatDate = (date, options) =>
+    new Date(date).toLocaleDateString('id-ID', { timeZone: 'UTC', ...options });
+
 export default function Blog() {
+    const { posts } = useContent();
+    const [selected, setSelected] = useState(null);
+
+    if (posts.length === 0) {
+        return null;
+    }
+
     return (
         <section id="blog" className={`${section} bg-cafe-surface dark:bg-cafe-dark-surface`}>
             <div className={container}>
-                <Heading
-                    eyebrow="Kabar dan cerita"
-                    description="Artikel berikut masih berupa contoh dari template dan belum terhubung ke konten Djakarta Cafe."
-                >
+                <Heading eyebrow="Kabar dan cerita" description="Berita terbaru dari Djakarta Cafe.">
                     Catatan dari kafe
                 </Heading>
                 <div className="grid gap-6 md:grid-cols-3">
-                    {posts.map(([date, tag, title, author, comments], i) => (
+                    {posts.map((post) => (
                         <article
-                            key={title}
+                            key={post.id}
                             className="overflow-hidden rounded-[18px] bg-white shadow-[0_4px_18px_rgba(77,48,4,0.08)] transition hover:-translate-y-1 hover:shadow-xl dark:bg-cafe-dark-card"
                         >
                             <div className="relative">
-                                <img
-                                    src={image(`blog/${i + 1}.jpg`)}
-                                    alt=""
-                                    className="h-[195px] w-full object-cover"
-                                />
+                                {post.image ? (
+                                    <img
+                                        src={post.image}
+                                        alt=""
+                                        className="h-[195px] w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="h-[195px] bg-gradient-to-br from-cafe-primary to-cafe-earth" />
+                                )}
                                 <span className="absolute left-[14px] top-[14px] rounded-[9px] bg-cafe-secondary px-[11px] py-[5px] text-center font-bold leading-tight text-white">
-                                    <span className="block text-lg">{date.split(' ')[0]}</span>
+                                    <span className="block text-lg">
+                                        {formatDate(post.published_at, { day: '2-digit' })}
+                                    </span>
                                     <span className="text-[0.63rem] uppercase">
-                                        {date.split(' ')[1]}
+                                        {formatDate(post.published_at, { month: 'short' })}
                                     </span>
                                 </span>
                             </div>
                             <div className="p-5">
                                 <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-cafe-secondary-dark dark:text-cafe-secondary-light">
-                                    {tag}
+                                    {post.category}
                                 </p>
                                 <h3 className="mt-[7px] text-base font-bold text-cafe-primary dark:text-cafe-dark-text">
-                                    <a href="#blog">{title}</a>
+                                    {post.title}
                                 </h3>
-                                <p className="my-3 text-[0.76rem] text-[#bbb] dark:text-cafe-dark-muted">
-                                    <i className="fas fa-user mr-1 text-cafe-secondary-dark dark:text-cafe-secondary-light" />
-                                    {author}{' '}
-                                    <i className="fas fa-comment ml-3 mr-1 text-cafe-secondary-dark dark:text-cafe-secondary-light" />
-                                    {comments} Comments
+                                <p className="my-3 text-[0.76rem] text-[#786a5d] dark:text-cafe-dark-muted">
+                                    {post.excerpt}
                                 </p>
-                                <a
-                                    href="#blog"
+                                <button
+                                    type="button"
+                                    onClick={() => setSelected(post)}
                                     className="text-[0.8rem] font-semibold text-cafe-secondary-dark dark:text-cafe-secondary-light"
                                 >
-                                    Contoh artikel <i className="fas fa-arrow-right ml-1" />
-                                </a>
+                                    Baca selengkapnya <i className="fas fa-arrow-right ml-1" />
+                                </button>
                             </div>
                         </article>
                     ))}
                 </div>
+
+                <Modal
+                    open={selected !== null}
+                    onClose={() => setSelected(null)}
+                    title={selected?.title ?? 'Artikel'}
+                    variant="menu"
+                >
+                    {selected && (
+                        <div className="max-h-[80vh] overflow-y-auto p-8">
+                            <p className="text-xs text-[#786a5d] dark:text-cafe-dark-muted">
+                                {formatDate(selected.published_at, { dateStyle: 'long' })}
+                                {selected.author && ` · ${selected.author}`}
+                            </p>
+                            <h2 className="mt-2 pr-8 font-['Playfair_Display',serif] text-2xl font-bold">
+                                {selected.title}
+                            </h2>
+                            <p className="mt-4 whitespace-pre-line text-sm leading-7">
+                                {selected.content || selected.excerpt}
+                            </p>
+                        </div>
+                    )}
+                </Modal>
             </div>
         </section>
     );

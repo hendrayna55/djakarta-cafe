@@ -33,7 +33,16 @@ class SocialiteController extends Controller
             ->where('provider_id', $googleUser->getId())
             ->first();
 
-        $user = $socialAccount?->user ?? User::query()->where('email', $email)->first();
+        $user = $socialAccount?->user;
+
+        if (! $user) {
+            $user = User::withTrashed()->where('email', $email)->first();
+        }
+
+        // Akun yang sudah dihapus (soft delete) tidak boleh masuk lagi
+        if ($user?->trashed()) {
+            return to_route('login')->with('status', 'Akun ini sudah dinonaktifkan.');
+        }
 
         if (! $user) {
             $displayName = trim((string) $googleUser->getName());
@@ -41,7 +50,7 @@ class SocialiteController extends Controller
             $baseUsername = Str::slug($emailName) ?: 'google-user';
             $username = $baseUsername;
 
-            for ($suffix = 1; User::query()->where('username', $username)->exists(); $suffix++) {
+            for ($suffix = 1; User::withTrashed()->where('username', $username)->exists(); $suffix++) {
                 $username = $baseUsername.'-'.$suffix;
             }
 

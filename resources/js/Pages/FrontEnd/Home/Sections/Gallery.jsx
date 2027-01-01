@@ -1,35 +1,33 @@
 import { useState } from 'react';
-import { container, Heading, image, Modal, section } from './Shared';
-
-const gallery = [
-    ['Burger', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
-    ['Pizza', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
-    ['Ayam goreng', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
-    ['Hidangan penutup', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
-    ['Wrap', 'Foto ilustrasi dari template, bukan foto menu Djakarta Cafe.'],
-];
+import { container, Heading, Modal, section, useContent } from './Shared';
 
 export default function Gallery() {
+    const { gallery } = useContent();
     const [index, setIndex] = useState(null);
+
+    if (gallery.length === 0) {
+        return null;
+    }
+
     return (
         <section id="gallery" className={`${section} bg-cafe-surface dark:bg-cafe-dark-surface`}>
             <div className={container}>
                 <Heading
                     eyebrow="Galeri"
-                    description="Foto berikut masih berupa ilustrasi bawaan template dan belum merupakan foto Djakarta Cafe."
+                    description="Potret suasana dan sajian kami."
                 >
                     Cerita dalam gambar
                 </Heading>
-                <div className="grid auto-rows-[180px] grid-cols-2 gap-[13px] md:grid-cols-3 md:grid-rows-[repeat(2,215px)]">
-                    {gallery.map(([title], i) => (
+                <div className="grid auto-rows-[180px] grid-cols-2 gap-[13px] md:auto-rows-[215px] md:grid-cols-3">
+                    {gallery.map(({ id, title, image }, i) => (
                         <button
                             type="button"
-                            key={title}
+                            key={id}
                             onClick={() => setIndex(i)}
                             className={`group relative overflow-hidden rounded-[14px] ${i === 0 ? 'row-span-2' : ''}`}
                         >
                             <img
-                                src={image(`portfolio/work${i + 1}.jpg`)}
+                                src={image}
                                 alt={title}
                                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.08]"
                             />
@@ -43,20 +41,22 @@ export default function Gallery() {
                 <Modal
                     open={index !== null}
                     onClose={() => setIndex(null)}
-                    title={index === null ? 'Gallery' : gallery[index][0]}
+                    title={index === null ? 'Gallery' : gallery[index].title}
                     variant="gallery"
                 >
                     {index !== null && (
                         <div className="text-center">
                             <img
-                                src={image(`portfolio/work${index + 1}.jpg`)}
-                                alt={gallery[index][0]}
+                                src={gallery[index].image}
+                                alt={gallery[index].title}
                                 className="max-h-[64vh] w-full rounded-[14px] object-contain"
                             />
                             <h3 className="mt-[18px] font-['Playfair_Display',serif] text-xl">
-                                {gallery[index][0]}
+                                {gallery[index].title}
                             </h3>
-                            <p className="mt-1 text-[0.88rem] text-white/60">{gallery[index][1]}</p>
+                            <p className="mt-1 text-[0.88rem] text-white/60">
+                                {gallery[index].description}
+                            </p>
                             <div className="mt-[14px] flex justify-center gap-[11px]">
                                 <button
                                     type="button"

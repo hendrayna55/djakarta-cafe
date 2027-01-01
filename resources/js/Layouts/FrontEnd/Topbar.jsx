@@ -1,14 +1,15 @@
 import { usePage } from '@inertiajs/react';
 import { container } from './container';
+import { toPlainText } from '@/utils/Global/richText';
 
 export default function Topbar() {
     const { props } = usePage();
     const sh_variabel = props.sh_variabel ?? [];
-    console.log(sh_variabel);
+    
     const whatsapp_official = sh_variabel.find((item) => item.code === 'whatsapp_official')?.value ?? '';
     const email_official = sh_variabel.find((item) => item.code === 'email_official')?.value ?? '';
-    const alamat = sh_variabel.find((item) => item.code === 'alamat')?.value ?? '';
-    const status_open = sh_variabel.find((item) => item.code === 'status_open')?.value ?? 0;
+    const alamat = toPlainText(sh_variabel.find((item) => item.code === 'alamat')?.value);
+    const status_open = Number(sh_variabel.find((item) => item.code === 'status_open')?.value) === 1;
 
     const link_facebook = sh_variabel.find((item) => item.code === 'link_facebook')?.value ?? '';
     const link_instagram = sh_variabel.find((item) => item.code === 'link_instagram')?.value ?? '';

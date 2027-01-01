@@ -1,24 +1,12 @@
-import { container, Heading, section } from './Shared';
+import { container, Heading, section, useContent } from './Shared';
 
-const events = [
-    [
-        '01',
-        'Rasa Indonesia',
-        'Sebuah ruang untuk menikmati suasana Indonesia, meski sedang jauh dari rumah.',
-    ],
-    ['02', 'Di tengah Osaka', 'Singgah sejenak di Djakarta Cafe, di tengah keseharian kota Osaka.'],
-    [
-        '03',
-        'Bersama di meja makan',
-        'Waktu makan terasa lebih hangat ketika dinikmati bersama orang terdekat.',
-    ],
-    [
-        '04',
-        'Selamat datang',
-        'Temukan waktu untuk bersantai, berbincang, dan menikmati kebersamaan.',
-    ],
-];
 export default function History() {
+    const { histories } = useContent();
+
+    if (histories.length === 0) {
+        return null;
+    }
+
     return (
         <section
             id="history"
@@ -32,21 +20,21 @@ export default function History() {
                     Cerita di meja makan
                 </Heading>
                 <div className="relative py-[18px] before:absolute before:bottom-0 before:left-4 before:top-0 before:w-0.5 before:rounded-full before:bg-gradient-to-b before:from-cafe-secondary before:to-cafe-earth md:before:left-1/2">
-                    {events.map(([number, title, description], index) => (
+                    {histories.map(({ id, label, title, description }, index) => (
                         <article
-                            key={number}
+                            key={id}
                             className="relative mb-8 grid grid-cols-[32px_1fr] md:grid-cols-[1fr_36px_1fr]"
                         >
                             <div
                                 className={`col-start-2 ml-[18px] rounded-[18px] bg-white p-5 shadow-[0_4px_18px_rgba(77,48,4,0.07)] dark:bg-cafe-dark-card md:row-start-1 ${index % 2 === 0 ? 'md:col-start-1 md:ml-0 md:mr-5 md:text-right' : 'md:col-start-3 md:ml-5'}`}
                             >
                                 <span className="font-['Dancing_Script',cursive] text-[1.15rem] text-cafe-secondary-dark dark:text-cafe-secondary-light">
-                                    {number}
+                                    {label}
                                 </span>
                                 <h3 className="mb-[7px] font-['Playfair_Display',serif] text-[1.05rem] font-bold text-cafe-primary dark:text-cafe-dark-text">
                                     {title}
                                 </h3>
-                                <p className="text-[0.83rem] leading-[1.7] text-[#66594d] dark:text-cafe-dark-muted">
+                                <p className="whitespace-pre-line text-[0.83rem] leading-[1.7] text-[#66594d] dark:text-cafe-dark-muted">
                                     {description}
                                 </p>
                             </div>

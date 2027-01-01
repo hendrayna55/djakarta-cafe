@@ -1,15 +1,16 @@
 import { useState } from 'react';
+import VariableText from '@/Components/Global/VariableText';
 import { container, field, Heading, redButton, section, useCafeDetails } from './Shared';
 
 export default function Contact() {
     const [unavailable, setUnavailable] = useState(false);
     const { address, hours, whatsapp, email } = useCafeDetails();
     const contactDetails = [
-        ['fa-map-marker-alt', 'Alamat', address],
-        ['fa-phone-alt', 'WhatsApp', whatsapp],
-        ['fa-envelope', 'Email', email],
-        ['fa-clock', 'Jam operasional', hours],
-    ].filter(([, , value]) => value);
+        ['fa-map-marker-alt', 'Alamat', 'alamat', address],
+        ['fa-phone-alt', 'WhatsApp', 'whatsapp_official', whatsapp],
+        ['fa-envelope', 'Email', 'email_official', email],
+        ['fa-clock', 'Jam operasional', 'jam_operasional', hours],
+    ].filter(([, , , value]) => value);
     return (
         <section id="contact-section" className={section}>
             <div className={container}>
@@ -31,7 +32,7 @@ export default function Contact() {
                                     Informasi kontak belum tersedia.
                                 </p>
                             )}
-                            {contactDetails.map(([icon, label, value]) => (
+                            {contactDetails.map(([icon, label, code]) => (
                                 <div key={label} className="flex items-start gap-[13px]">
                                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[9px] bg-white/10 text-cafe-secondary-light">
                                         <i className={`fas ${icon}`} />
@@ -40,9 +41,7 @@ export default function Contact() {
                                         <strong className="block text-[0.73rem] uppercase tracking-wider text-[#aaa]">
                                             {label}
                                         </strong>
-                                        <span className="block whitespace-pre-line text-[0.87rem]">
-                                            {value}
-                                        </span>
+                                        <VariableText code={code} className="text-[0.87rem]" />
                                     </div>
                                 </div>
                             ))}

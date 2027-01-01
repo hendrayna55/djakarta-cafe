@@ -1,0 +1,23 @@
+<?php
+
+use App\Support\TrackingColumns;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('socialites', function (Blueprint $table) {
+            TrackingColumns::add($table, timestamps: false);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('socialites', function (Blueprint $table) {
+            TrackingColumns::drop($table);
+        });
+    }
+};

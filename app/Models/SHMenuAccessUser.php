@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Trackable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
 class SHMenuAccessUser extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, Trackable;
     
     protected $table = "sh_menu_access_user";
     protected $guarded = ['id'];

@@ -1,13 +1,16 @@
+import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { useHome } from '@/Contexts/FrontEnd/HomeContext';
+import ProductImage from '@/Pages/FrontEnd/Order/Sections/ProductImage';
 import { container, Heading, Modal, redButton, section } from './Shared';
-import { menuItems } from '@/Data/FrontEnd/menuData';
-import { categories } from './Category';
+import { useMenuData } from '@/Data/FrontEnd/menuData';
+import { useFeaturedCategories } from './Category';
 
 export default function Menu() {
-    const { category, setCategory, search, setSearch, setCartCount } = useHome();
+    const { category, setCategory, search, setSearch } = useHome();
+    const { menuItems } = useMenuData();
+    const categories = useFeaturedCategories();
     const [selected, setSelected] = useState(null);
-    const [quantity, setQuantity] = useState(1);
     const [favorites, setFavorites] = useState([]);
     const visible = menuItems.filter(
         (item) =>
@@ -17,21 +20,17 @@ export default function Menu() {
                 .toLowerCase()
                 .includes(search.toLowerCase()),
     );
-    const open = (item) => {
-        setSelected(item);
-        setQuantity(1);
-    };
     return (
         <section id="menu" className={`${section} bg-cafe-surface dark:bg-cafe-dark-surface`}>
             <div className={container}>
                 <Heading
                     eyebrow="Dari menu"
-                    description="Menu, harga, foto, dan penilaian berikut masih berupa data contoh."
+                    description="Hidangan dan minuman unggulan yang bisa Anda nikmati."
                 >
                     Pilihan untuk dinikmati
                 </Heading>
                 <div className="mb-6 flex flex-wrap justify-center gap-1.5">
-                    {categories.map(([id, label]) => (
+                    {categories.map(({ id, label }) => (
                         <button
                             key={id}
                             type="button"
@@ -72,14 +71,10 @@ export default function Menu() {
                             <div className="relative overflow-hidden">
                                 <button
                                     type="button"
-                                    onClick={() => open(item)}
+                                    onClick={() => setSelected(item)}
                                     className="block w-full"
                                 >
-                                    <img
-                                        src={item.image}
-                                        alt={item.title}
-                                        className="h-[215px] w-full object-cover transition duration-500 group-hover:scale-[1.09]"
-                                    />
+                                    <ProductImage product={item} />
                                 </button>
                                 <button
                                     type="button"
@@ -113,20 +108,17 @@ export default function Menu() {
                                     <div>
                                         <strong className="font-['Playfair_Display',serif] text-xl font-extrabold text-cafe-secondary-dark dark:text-cafe-secondary-light">
                                             ¥{item.price.toLocaleString('ja-JP')}
-                                        </strong>{' '}
-                                        {item.old && (
-                                            <del className="text-xs text-[#ccc]">
-                                                ¥{item.old.toLocaleString('ja-JP')}
-                                            </del>
+                                        </strong>
+                                        {item.rating && (
+                                            <p className="text-[0.73rem] text-cafe-earth dark:text-cafe-tan">
+                                                ★ {item.rating}{' '}
+                                                <span className="text-[#bbb]">({item.ratingCount})</span>
+                                            </p>
                                         )}
-                                        <p className="text-[0.73rem] text-cafe-earth dark:text-cafe-tan">
-                                            ★★★★★{' '}
-                                            <span className="text-[#bbb]">({item.reviews})</span>
-                                        </p>
                                     </div>
                                     <button
                                         type="button"
-                                        onClick={() => open(item)}
+                                        onClick={() => setSelected(item)}
                                         aria-label={`View ${item.title}`}
                                         className="h-9 w-9 rounded-full bg-gradient-to-br from-cafe-secondary to-cafe-secondary-dark text-white shadow-[0_4px_11px_rgba(223,34,40,0.28)]"
                                     >
@@ -158,11 +150,15 @@ export default function Menu() {
                 >
                     {selected && (
                         <div className="grid max-h-[88vh] overflow-y-auto sm:grid-cols-[44%_56%]">
-                            <img
-                                className="h-56 w-full object-cover sm:h-full sm:min-h-[400px]"
-                                src={selected.image}
-                                alt={selected.title}
-                            />
+                            {selected.image ? (
+                                <img
+                                    className="h-56 w-full object-cover sm:h-full sm:min-h-[400px]"
+                                    src={selected.image}
+                                    alt={selected.title}
+                                />
+                            ) : (
+                                <ProductImage product={selected} />
+                            )}
                             <div className="px-[30px] py-[34px]">
                                 <p className="mb-[7px] text-[0.7rem] font-bold uppercase tracking-wider text-cafe-earth dark:text-cafe-tan">
                                     {selected.label}
@@ -170,64 +166,20 @@ export default function Menu() {
                                 <h2 className="mb-[9px] pr-8 font-['Playfair_Display',serif] text-[1.7rem] font-black text-cafe-primary dark:text-cafe-dark-text">
                                     {selected.title}
                                 </h2>
-                                <p className="mb-[14px] text-[0.88rem] text-cafe-earth dark:text-cafe-tan">
-                                    ★★★★★{' '}
-                                    <span className="text-[0.78rem] text-[#bbb]">
-                                        {selected.rating} ({selected.reviews} reviews)
-                                    </span>
-                                </p>
+                                {selected.rating && (
+                                    <p className="mb-[14px] text-[0.88rem] text-cafe-earth dark:text-cafe-tan">
+                                        ★ {selected.rating}{' '}
+                                        <span className="text-[0.78rem] text-[#bbb]">
+                                            ({selected.ratingCount} penilaian)
+                                        </span>
+                                    </p>
+                                )}
                                 <p className="mb-[18px] text-[0.88rem] leading-[1.8] text-[#777] dark:text-cafe-dark-muted">
                                     {selected.description}
                                 </p>
                                 <p className="mb-[14px] font-['Playfair_Display',serif] text-[1.9rem] font-black text-cafe-secondary-dark dark:text-cafe-secondary-light">
-                                    ¥{selected.price.toLocaleString('ja-JP')}{' '}
-                                    {selected.old && (
-                                        <del className="text-[0.95rem] font-normal text-[#ccc]">
-                                            ¥{selected.old.toLocaleString('ja-JP')}
-                                        </del>
-                                    )}
+                                    ¥{selected.price.toLocaleString('ja-JP')}
                                 </p>
-                                <div className="mb-5 flex flex-wrap gap-3">
-                                    {[
-                                        [`${selected.calories} kcal`, 'Calories'],
-                                        [`${selected.time} min`, 'Prep Time'],
-                                        [`${selected.rating}/5`, 'Rating'],
-                                    ].map(([value, label]) => (
-                                        <div
-                                            key={label}
-                                            className="rounded-[9px] bg-cafe-surface px-[14px] py-[9px] text-center dark:bg-cafe-dark"
-                                        >
-                                            <strong className="block text-[0.92rem] text-cafe-primary dark:text-cafe-dark-text">
-                                                {value}
-                                            </strong>
-                                            <span className="text-[0.68rem] text-[#bbb]">
-                                                {label}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="mb-[18px] flex items-center gap-[11px]">
-                                    <button
-                                        type="button"
-                                        aria-label="Decrease quantity"
-                                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                                        className="h-[34px] w-[34px] rounded-full border-2 border-cafe-secondary font-bold text-cafe-secondary-dark hover:bg-cafe-secondary hover:text-white dark:text-cafe-secondary-light dark:hover:text-white"
-                                    >
-                                        −
-                                    </button>
-                                    <span className="min-w-[30px] text-center text-lg font-bold">
-                                        {quantity}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        aria-label="Increase quantity"
-                                        onClick={() => setQuantity((q) => q + 1)}
-                                        className="h-[34px] w-[34px] rounded-full border-2 border-cafe-secondary font-bold text-cafe-secondary-dark hover:bg-cafe-secondary hover:text-white dark:text-cafe-secondary-light dark:hover:text-white"
-                                    >
-                                        +
-                                    </button>
-                                    <span className="text-[0.82rem] text-[#aaa]">portion</span>
-                                </div>
                                 <div className="mb-5 flex flex-wrap gap-[5px]">
                                     {selected.tags.map((tag) => (
                                         <span
@@ -238,20 +190,19 @@ export default function Menu() {
                                         </span>
                                     ))}
                                 </div>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setCartCount((count) => count + quantity);
-                                        setSelected(null);
-                                    }}
-                                    className="flex w-full items-center justify-center gap-[9px] rounded-xl bg-gradient-to-br from-cafe-secondary to-cafe-secondary-dark p-[15px] font-bold text-white"
-                                >
-                                    <i className="fas fa-shopping-cart" />
-                                    Add to Cart
-                                </button>
-                                <p className="mt-2 text-xs text-gray-500 dark:text-cafe-dark-muted">
-                                    Cart count is stored only while this page is open.
-                                </p>
+                                {selected.stock > 0 ? (
+                                    <Link
+                                        href={route('order.index', { product: selected.id })}
+                                        className="flex w-full items-center justify-center gap-[9px] rounded-xl bg-gradient-to-br from-cafe-secondary to-cafe-secondary-dark p-[15px] font-bold text-white"
+                                    >
+                                        <i className="fas fa-shopping-bag" aria-hidden="true" />
+                                        Pesan sekarang
+                                    </Link>
+                                ) : (
+                                    <p className="rounded-xl bg-cafe-selection p-[15px] text-center font-bold text-cafe-secondary-dark dark:bg-cafe-dark-selection dark:text-cafe-tan">
+                                        Stok habis
+                                    </p>
+                                )}
                             </div>
                         </div>
                     )}

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import ProductCard from './ProductCard';
-import { categories } from '@/Data/FrontEnd/menuData';
+import { useMenuData } from '@/Data/FrontEnd/menuData';
 
 const ITEMS_PER_PAGE = 6;
 
 export default function ProductCatalog({ products, cartItems, onSelect }) {
+    const { categories } = useMenuData();
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
     const [page, setPage] = useState(1);
@@ -37,17 +38,17 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <p className="font-['Dancing_Script',cursive] text-xl text-cafe-secondary-dark dark:text-cafe-secondary-light">
-                        Made for every craving
+                        Kopi, teh, dan rasa rumah
                     </p>
                     <h1
                         id="menu-heading"
                         className="mt-1 font-['Playfair_Display',serif] text-3xl font-bold text-cafe-primary dark:text-cafe-dark-text"
                     >
-                        Explore the menu
+                        Pilih Menu
                     </h1>
                 </div>
                 <label className="relative block w-full sm:w-64">
-                    <span className="sr-only">Search menu</span>
+                    <span className="sr-only">Cari menu</span>
                     <i
                         className="fas fa-search pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#888]"
                         aria-hidden="true"
@@ -57,12 +58,12 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                         type="search"
                         value={query}
                         onChange={(event) => changeQuery(event.target.value)}
-                        placeholder="Search menu..."
+                        placeholder="Cari menu..."
                         className="w-full rounded-full border border-[#e7ded5] bg-white py-3 pl-11 pr-4 text-sm text-cafe-primary focus:border-cafe-secondary focus:ring-cafe-secondary dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-white dark:placeholder:text-cafe-dark-muted"
                     />
                 </label>
             </div>
-            <div aria-label="Menu categories" className="mt-6 flex flex-wrap gap-2">
+            <div aria-label="Kategori menu" className="mt-6 flex flex-wrap gap-2">
                 {categories.map((item) => (
                     <button
                         key={item.id}
@@ -71,7 +72,6 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                         aria-pressed={category === item.id}
                         className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${category === item.id ? 'border-cafe-secondary bg-cafe-secondary text-white' : 'border-cafe-border bg-white text-[#555] hover:border-cafe-secondary hover:text-cafe-secondary-dark dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text dark:hover:text-cafe-secondary-light'}`}
                     >
-                        <i className={`fas ${item.icon} text-xs`} aria-hidden="true" />
                         {item.label}
                     </button>
                 ))}
@@ -79,17 +79,17 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
             <div className="mb-4 mt-7 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm text-[#777] dark:text-cafe-dark-muted" aria-live="polite">
                     {visibleProducts.length > 0
-                        ? `Showing ${startIndex + 1}–${startIndex + pageProducts.length} of ${visibleProducts.length} items`
-                        : 'No items available'}
+                        ? `Menampilkan ${startIndex + 1}–${startIndex + pageProducts.length} dari ${visibleProducts.length} menu`
+                        : 'Tidak ada menu'}
                 </p>
                 <div
                     role="group"
-                    aria-label="Product display"
+                    aria-label="Tampilan menu"
                     className="flex rounded-lg border border-cafe-border bg-white p-1 dark:border-cafe-dark-border dark:bg-cafe-dark-card"
                 >
                     {[
-                        { id: 'grid', label: 'Grid view', icon: 'fa-th-large' },
-                        { id: 'list', label: 'List view', icon: 'fa-list' },
+                        { id: 'grid', label: 'Tampilan kotak', icon: 'fa-th-large' },
+                        { id: 'list', label: 'Tampilan daftar', icon: 'fa-list' },
                     ].map((option) => (
                         <button
                             key={option.id}
@@ -114,7 +114,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                                 key={product.id}
                                 product={product}
                                 quantity={cartItems
-                                    .filter((item) => item.id === product.id)
+                                    .filter((item) => item.productId === product.id)
                                     .reduce((sum, item) => sum + item.quantity, 0)}
                                 onSelect={onSelect}
                                 view={view}
@@ -123,7 +123,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                     </div>
                     {totalPages > 1 && (
                         <nav
-                            aria-label="Product pages"
+                            aria-label="Halaman menu"
                             className="mt-8 flex flex-wrap items-center justify-center gap-2"
                         >
                             <button
@@ -132,14 +132,14 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                                 onClick={() => setPage(currentPage - 1)}
                                 className="rounded-lg border border-cafe-border bg-white px-4 py-2 text-sm font-semibold text-[#555] disabled:cursor-not-allowed disabled:opacity-40 dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text"
                             >
-                                Previous
+                                Sebelumnya
                             </button>
                             {Array.from({ length: totalPages }, (_, index) => index + 1).map(
                                 (pageNumber) => (
                                     <button
                                         key={pageNumber}
                                         type="button"
-                                        aria-label={`Page ${pageNumber}`}
+                                        aria-label={`Halaman ${pageNumber}`}
                                         aria-current={
                                             pageNumber === currentPage ? 'page' : undefined
                                         }
@@ -156,7 +156,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                                 onClick={() => setPage(currentPage + 1)}
                                 className="rounded-lg border border-cafe-border bg-white px-4 py-2 text-sm font-semibold text-[#555] disabled:cursor-not-allowed disabled:opacity-40 dark:border-cafe-dark-border dark:bg-cafe-dark-card dark:text-cafe-dark-text"
                             >
-                                Next
+                                Berikutnya
                             </button>
                         </nav>
                     )}
@@ -164,10 +164,10 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
             ) : (
                 <div className="rounded-2xl border border-dashed border-[#d8cdc1] px-6 py-14 text-center dark:border-cafe-dark-border">
                     <p className="font-semibold text-cafe-primary dark:text-cafe-dark-text">
-                        No items found
+                        Menu tidak ditemukan
                     </p>
                     <p className="mt-2 text-sm text-[#777] dark:text-cafe-dark-muted">
-                        Try another search or category.
+                        Coba kata kunci atau kategori lain.
                     </p>
                     <button
                         type="button"
@@ -177,7 +177,7 @@ export default function ProductCatalog({ products, cartItems, onSelect }) {
                         }}
                         className="mt-4 text-sm font-semibold text-cafe-secondary-dark underline dark:text-cafe-secondary-light"
                     >
-                        Show all items
+                        Tampilkan semua menu
                     </button>
                 </div>
             )}

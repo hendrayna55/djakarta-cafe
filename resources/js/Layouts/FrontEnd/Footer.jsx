@@ -1,5 +1,6 @@
 import { container } from './container';
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
+import VariableText from '@/Components/Global/VariableText';
 
 const quickLinks = [
     ['Home', 'hero'],
@@ -16,12 +17,8 @@ export default function Footer() {
 
     const { props } = usePage();
     const sh_variabel = props.sh_variabel ?? [];
+    const menuCategories = props.content?.categories ?? [];
     
-    const whatsapp_official = sh_variabel.find((item) => item.code === 'whatsapp_official')?.value ?? '';
-    const email_official = sh_variabel.find((item) => item.code === 'email_official')?.value ?? '';
-    const alamat = sh_variabel.find((item) => item.code === 'alamat')?.value ?? '';
-    const jam_operasional = sh_variabel.find((item) => item.code === 'jam_operasional')?.value ?? '';
-    const teks_footer = sh_variabel.find((item) => item.code === 'teks_footer')?.value ?? '';
 
     const developer = sh_variabel.find((item) => item.code === 'developer')?.value ?? '';
     const link_developer = sh_variabel.find((item) => item.code === 'link_developer')?.value ?? '';
@@ -47,9 +44,7 @@ export default function Footer() {
                     <h2 className="font-['Playfair_Display',serif] text-[1.9rem] font-black text-white">
                         Djakarta <span className="text-cafe-secondary-light">Cafe</span>
                     </h2>
-                    <p className="mt-2 text-[0.86rem] leading-[1.8]">
-                        {teks_footer}
-                    </p>
+                    <VariableText code="teks_footer" className="mt-2 text-[0.86rem] leading-[1.8]" />
                     <div className="mt-[18px] flex gap-[9px]">
                         {Object.keys(socialLinks).map((name) => (
                             <a
@@ -77,6 +72,12 @@ export default function Footer() {
                                 </a>
                             </li>
                         ))}
+                        <li>
+                            <Link className="hover:text-cafe-tan" href={route('order.track')}>
+                                <i className="fas fa-chevron-right mr-2 text-[0.68rem] text-cafe-secondary-light" />
+                                Lacak Pesanan
+                            </Link>
+                        </li>
                     </ul>
                 </div>
                 <div className="lg:col-span-2">
@@ -84,18 +85,11 @@ export default function Footer() {
                         Our Menu
                     </h3>
                     <ul className="space-y-2 text-[0.86rem]">
-                        {[
-                            'Burgers',
-                            'Pizza',
-                            'Fried Chicken',
-                            'Wraps & Rolls',
-                            'Pasta',
-                            'Desserts',
-                        ].map((item) => (
-                            <li key={item}>
+                        {menuCategories.map((category) => (
+                            <li key={category.id}>
                                 <a href={`${homePath}#menu`} className="hover:text-cafe-tan">
                                     <i className="fas fa-chevron-right mr-2 text-[0.68rem] text-cafe-secondary-light" />
-                                    {item}
+                                    {category.label}
                                 </a>
                             </li>
                         ))}
@@ -107,25 +101,21 @@ export default function Footer() {
                     </h3>
                     <ul className="space-y-[14px] text-[0.83rem]">
                         {[
-                            [
-                                'fa-map-marker-alt',
-                                'Address',
-                                { value: alamat },
-                            ],
-                            ['fa-phone-alt', 'Phone', { value: whatsapp_official }],
-                            ['fa-envelope', 'Email', { value: email_official }],
-                            ['fa-clock', 'Hours', { value: jam_operasional }],
-                        ].map(([icon, label, { value }]) => (
+                            ['fa-map-marker-alt', 'Address', 'alamat'],
+                            ['fa-phone-alt', 'Phone', 'whatsapp_official'],
+                            ['fa-envelope', 'Email', 'email_official'],
+                            ['fa-clock', 'Hours', 'jam_operasional'],
+                        ].map(([icon, label, code]) => (
                             <li key={label} className="flex gap-[11px]">
                                 <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[7px] bg-white/10 text-cafe-secondary-light">
                                     <i className={`fas ${icon}`} />
                                 </span>
-                                <span>
+                                <div>
                                     <strong className="block text-[0.77rem] text-[#bbb]">
                                         {label}
                                     </strong>
-                                    {value}
-                                </span>
+                                    <VariableText code={code} />
+                                </div>
                             </li>
                         ))}
                     </ul>

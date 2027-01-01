@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useHome } from '@/Contexts/FrontEnd/HomeContext';
-import { menuItems } from '@/Data/FrontEnd/menuData';
-import { categories } from './Category';
+import { useMenuData } from '@/Data/FrontEnd/menuData';
+import { useFeaturedCategories } from './Category';
 import { Modal } from './Shared';
 
 export default function SearchOverlayPopUp() {
     const { searchOpen, setSearchOpen, setCategory, setSearch } = useHome();
+    const { menuItems } = useMenuData();
+    const categories = useFeaturedCategories();
     const [query, setQuery] = useState('');
     const submit = (value, category = 'all') => {
         setSearch(value.trim());
@@ -36,7 +38,7 @@ export default function SearchOverlayPopUp() {
                     className="min-w-0 flex-1 border-0 bg-transparent px-6 py-[17px] text-[1.05rem] text-white placeholder:text-white/40 focus:ring-0"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search burgers, pizza, chicken..."
+                    placeholder="Cari kopi, teh, nasi goreng..."
                 />
                 <button
                     className="bg-cafe-secondary px-[26px] text-white hover:bg-cafe-secondary-dark"
@@ -47,7 +49,7 @@ export default function SearchOverlayPopUp() {
                 </button>
             </form>
             <div className="mt-7 flex flex-wrap justify-center gap-[9px]">
-                {categories.map(([id, label]) => (
+                {categories.map(({ id, label }) => (
                     <button
                         key={id}
                         type="button"

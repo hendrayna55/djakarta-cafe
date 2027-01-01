@@ -47,6 +47,13 @@ return [
             'report' => false,
         ],
 
+        // Gambar yang diunggah dari portal
+        'website' => [
+            'driver' => 'local',
+            'root' => public_path('website-resource/uploads'),
+            'throw' => true,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

@@ -1,3 +1,66 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    /* Mengembalikan gaya teks berformat yang dihapus oleh reset Tailwind */
+    .rich-text h1 {
+        @apply text-2xl font-bold;
+    }
+
+    .rich-text h2 {
+        @apply text-xl font-bold;
+    }
+
+    .rich-text h3 {
+        @apply text-lg font-semibold;
+    }
+
+    .rich-text ul {
+        @apply list-disc pl-5;
+    }
+
+    .rich-text ol {
+        @apply list-decimal pl-5;
+    }
+
+    .rich-text a {
+        @apply underline underline-offset-2;
+    }
+
+    .rich-text p:empty::before {
+        content: '\00a0';
+    }
+}
+
+/* Editor Quill di portal */
+.rich-editor .ql-toolbar.ql-snow {
+    @apply rounded-t-2xl border-cafe-border bg-cafe-surface-soft dark:border-cafe-dark-border dark:bg-cafe-dark-raised;
+}
+
+.rich-editor .ql-container.ql-snow {
+    @apply rounded-b-2xl border-cafe-border bg-white text-sm text-cafe-primary dark:border-cafe-dark-border dark:bg-cafe-dark dark:text-cafe-dark-text;
+    font-family: 'Poppins', sans-serif;
+}
+
+.rich-editor .ql-editor {
+    @apply min-h-[10rem];
+}
+
+.dark .rich-editor .ql-stroke {
+    @apply stroke-cafe-dark-text;
+}
+
+.dark .rich-editor .ql-fill {
+    @apply fill-cafe-dark-text;
+}
+
+.dark .rich-editor .ql-picker {
+    @apply text-cafe-dark-text;
+}
+
+.dark .rich-editor .ql-picker-options,
+.dark .rich-editor .ql-tooltip,
+.dark .rich-editor .ql-tooltip input {
+    @apply border-cafe-dark-border bg-cafe-dark-raised text-cafe-dark-text shadow-none;
+}

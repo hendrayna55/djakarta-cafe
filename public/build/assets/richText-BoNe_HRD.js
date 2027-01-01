@@ -1,0 +1,1 @@
+function i(t){return/<\/?[a-z][^>]*>/i.test(String(t??""))}function s(t){const e=String(t??"");if(!i(e))return e;const r=e.replace(/<br\s*\/?>|<\/(p|h[1-6]|li)>/gi,"$& "),{body:n}=new DOMParser().parseFromString(r,"text/html");return n.textContent.replace(/\s+/g," ").trim()}export{i,s as t};

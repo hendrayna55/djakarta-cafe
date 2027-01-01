@@ -1,53 +1,43 @@
 import { useEffect, useState } from 'react';
-import { container, Heading, image, section } from './Shared';
+import { container, Heading, section, useContent } from './Shared';
 
-const reviews = [
-    [
-        'Monica Wilber',
-        'Contoh pelanggan',
-        'Contoh ulasan tentang suasana dan waktu bersantai di kafe.',
-    ],
-    [
-        'Cameron Fox',
-        'Contoh pengunjung',
-        'Contoh ulasan tentang pengalaman menikmati hidangan bersama teman.',
-    ],
-    [
-        'Priya Sharma',
-        'Contoh pengunjung',
-        'Contoh ulasan tentang pilihan menu dan kunjungan ke kafe.',
-    ],
-    [
-        'David Park',
-        'Contoh pelanggan',
-        'Contoh ulasan tentang kebersamaan saat berkunjung bersama keluarga.',
-    ],
-];
 export default function Testimonial() {
+    const { testimonials } = useContent();
     const [active, setActive] = useState(0);
+    const total = testimonials.length;
+
     useEffect(() => {
-        const timer = window.setInterval(
-            () => setActive((index) => (index + 1) % reviews.length),
-            4000,
-        );
+        if (total < 2) {
+            return undefined;
+        }
+
+        const timer = window.setInterval(() => setActive((index) => (index + 1) % total), 4000);
         return () => window.clearInterval(timer);
-    }, []);
+    }, [total]);
+
+    if (total === 0) {
+        return null;
+    }
+
+    const offsets = [0, 1, 2].slice(0, total);
+
     return (
         <section id="testimonials" className={`${section} bg-white dark:bg-cafe-dark`}>
             <div className={container}>
                 <Heading
                     eyebrow="Cerita pengunjung"
-                    description="Ulasan berikut adalah contoh bawaan template, bukan ulasan pelanggan Djakarta Cafe."
+                    description="Apa yang mereka rasakan saat singgah di kafe kami."
                 >
                     Kesan di meja makan
                 </Heading>
                 <div className="grid items-start gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
-                    {[0, 1, 2].map((offset) => {
-                        const i = (active + offset) % reviews.length;
-                        const [name, role, text] = reviews[i];
+                    {offsets.map((offset) => {
+                        const { id, name, role, content, rating, image } =
+                            testimonials[(active + offset) % total];
+
                         return (
                             <article
-                                key={name}
+                                key={id}
                                 className={`relative rounded-[18px] bg-cafe-surface-soft p-7 transition hover:-translate-y-1 hover:shadow-lg dark:bg-cafe-dark-card ${offset === 1 ? 'hidden sm:block' : offset === 2 ? 'hidden lg:block' : ''}`}
                             >
                                 <div
@@ -58,19 +48,21 @@ export default function Testimonial() {
                                 </div>
                                 <div
                                     className="mb-3 text-[0.83rem] text-cafe-earth dark:text-cafe-tan"
-                                    aria-label="5 out of 5 stars"
+                                    aria-label={`${rating} out of 5 stars`}
                                 >
-                                    ★★★★★
+                                    {'★'.repeat(rating)}
                                 </div>
                                 <p className="mb-[18px] text-[0.88rem] leading-[1.8] text-[#666] dark:text-cafe-dark-muted">
-                                    {text}
+                                    {content}
                                 </p>
                                 <div className="flex items-center gap-[11px]">
-                                    <img
-                                        src={image(`testimonial/${i + 1}.jpg`)}
-                                        alt=""
-                                        className="h-[46px] w-[46px] rounded-full border-[3px] border-cafe-secondary object-cover"
-                                    />
+                                    {image && (
+                                        <img
+                                            src={image}
+                                            alt=""
+                                            className="h-[46px] w-[46px] rounded-full border-[3px] border-cafe-secondary object-cover"
+                                        />
+                                    )}
                                     <div>
                                         <h3 className="text-[0.88rem] font-bold text-cafe-primary dark:text-cafe-dark-text">
                                             {name}
@@ -85,9 +77,9 @@ export default function Testimonial() {
                     })}
                 </div>
                 <div className="mt-8 flex justify-center gap-2">
-                    {reviews.map(([name], i) => (
+                    {testimonials.map(({ id }, i) => (
                         <button
-                            key={name}
+                            key={id}
                             type="button"
                             aria-label={`Show review ${i + 1}`}
                             aria-pressed={i === active}

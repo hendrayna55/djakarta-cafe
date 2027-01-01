@@ -36,7 +36,10 @@ export default function Modal({ open, onClose, title, children, variant = 'defau
                 <div
                     className={`flex min-h-full justify-center p-4 ${variant === 'search' ? 'items-start pt-[78px]' : 'items-center'}`}
                 >
-                    <DialogPanel className={`relative w-full ${panelClass}`}>
+                    {/* Modal dirender di luar layout, jadi font harus dipasang ulang */}
+                    <DialogPanel
+                        className={`relative w-full font-['Poppins',sans-serif] ${panelClass}`}
+                    >
                         <button
                             type="button"
                             onClick={onClose}

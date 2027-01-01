@@ -193,7 +193,7 @@ class MigrateSHVariabel extends Command
             [
                 'name' => 'Status Open',
                 "code" => "status_open",
-                "type" => 1,
+                "type" => 2,
                 "value" => 1,
             ],
             [

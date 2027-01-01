@@ -2,16 +2,27 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Trackable;
+use App\Support\RichText;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SHVariabel extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, Trackable;
     
     protected $table = "sh_variabel";
     protected $guarded = ['id'];
+
+    protected static function booted(): void
+    {
+        // Tipe 1 berisi HTML yang ditampilkan di website, jadi selalu dibersihkan
+        static::saving(function (SHVariabel $variable) {
+            if ((int) $variable->type === 1 && $variable->isDirty(['type', 'value'])) {
+                $variable->value = RichText::clean((string) $variable->value);
+            }
+        });
+    }
 
     /**
      * Function relation about creator, updater, and deleter data

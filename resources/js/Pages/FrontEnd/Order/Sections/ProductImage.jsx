@@ -14,7 +14,7 @@ export default function ProductImage({ product, compact = false, list = false })
             aria-hidden="true"
             className={`${size} flex items-center justify-center bg-cafe-surface text-cafe-earth dark:bg-cafe-dark-selection dark:text-cafe-tan`}
         >
-            <i className={`fas ${product.icon} ${compact ? 'text-2xl' : 'text-5xl'}`} />
+            <i className={`fas fa-utensils ${compact ? 'text-2xl' : 'text-5xl'}`} />
         </div>
     );
 }

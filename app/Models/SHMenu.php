@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Trackable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class SHMenu extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, Trackable;
     
     protected $table = "sh_menu";
     protected $guarded = ['id'];

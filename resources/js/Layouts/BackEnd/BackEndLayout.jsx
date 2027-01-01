@@ -5,6 +5,7 @@ import Backdrop from '@/Layouts/BackEnd/Backdrop';
 import AppHeader from '@/Layouts/BackEnd/AppHeader';
 import AppBackEnd from '@/Layouts/BackEnd/AppBackEnd';
 import { Head, usePage } from '@inertiajs/react';
+import { toPlainText } from '@/utils/Global/richText';
 
 const LayoutContent = ({ children, title }) => {
   const { isExpanded } = useSidebar();
@@ -37,7 +38,7 @@ const BackEndLayout = ({
 }) => {
     const {props} = usePage();
     const sh_variabel = props?.sh_variabel ?? [];
-    const deskripsi_aplikasi = sh_variabel.find(item => item.code === 'deskripsi_aplikasi')?.value ?? '';
+    const deskripsi_aplikasi = toPlainText(sh_variabel.find(item => item.code === 'deskripsi_aplikasi')?.value);
     const logo_aplikasi = sh_variabel.find(item => item.code === "logo_aplikasi")?.value ?? '';
 
     return (

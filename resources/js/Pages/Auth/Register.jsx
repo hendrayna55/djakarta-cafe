@@ -3,16 +3,13 @@ import InputLabel from '@/Components/Global/InputLabel';
 import PasswordInput from '@/Components/Global/PasswordInput';
 import PrimaryButton from '@/Components/Global/PrimaryButton';
 import TextInput from '@/Components/Global/TextInput';
-import GuestLayout from '@/Layouts/Global/GuestLayout';
+import GuestLayout, {
+    authButtonClassName as buttonClassName,
+    authInputClassName as inputClassName,
+} from '@/Layouts/Global/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-const inputClassName =
-    '!block !w-full !rounded-xl !border-cafe-border !bg-cafe-tertiary/50 !px-4 !py-3 !text-sm !text-slate-900 !shadow-none placeholder:!text-slate-400 focus:!border-cafe-secondary focus:!ring-4 focus:!ring-cafe-secondary/10 dark:!border-slate-700 dark:!bg-cafe-dark dark:!text-slate-100 dark:placeholder:!text-slate-500 dark:focus:!border-cafe-secondary-light dark:focus:!ring-cafe-secondary-light/10';
-
 const spacedInputClassName = `mt-2 ${inputClassName}`;
-
-const buttonClassName =
-    '!w-full !justify-center !rounded-xl !bg-gradient-to-r !from-cafe-secondary !to-cafe-secondary-dark !px-5 !py-3.5 !text-sm !font-semibold !normal-case !tracking-normal !shadow-[0_10px_24px_rgba(77,48,4,0.24)] hover:!from-cafe-secondary-dark hover:!to-cafe-secondary-dark focus:!ring-cafe-secondary-light/50 dark:!from-cafe-secondary dark:!to-cafe-secondary-dark dark:!text-white';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -37,9 +34,9 @@ export default function Register() {
             <Head title="Daftar" />
 
             <div className="mb-6">
-                <h2 className="text-3xl font-semibold tracking-[-0.035em] text-slate-900 dark:text-white sm:text-[2.1rem]">
+                <h1 className="text-3xl font-semibold tracking-[-0.035em] text-slate-900 dark:text-white sm:text-[2.1rem]">
                     Buat akun baru.
-                </h2>
+                </h1>
                 <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
                     Isi beberapa detail, lalu Anda siap memulai.
                 </p>

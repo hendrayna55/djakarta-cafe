@@ -1,1 +1,0 @@
-import{r as e}from"./app-eqi-ElN0.js";const o=e.createContext(null);function r(){const t=e.useContext(o);if(t===null)throw new Error("useHome must be used within FrontEndLayout.");return t}export{o as H,r as u};

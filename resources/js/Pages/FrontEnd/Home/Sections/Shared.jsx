@@ -3,7 +3,6 @@ import { usePage } from '@inertiajs/react';
 export { default as Modal } from '@/Components/FrontEnd/Modal';
 export { container } from '@/Layouts/FrontEnd/container';
 
-export const image = (path) => `/website-resource/frontend/images/${path}`;
 export const section = 'scroll-mt-24 py-[88px]';
 export const redButton = [
     'inline-flex items-center justify-center gap-[9px] rounded-full px-8 py-[14px]',
@@ -17,6 +16,10 @@ export const field = [
     'focus:border-cafe-secondary focus:ring-0',
     'dark:border-cafe-dark-border dark:bg-cafe-dark dark:text-cafe-dark-text dark:placeholder:text-[#aeb4bb]',
 ].join(' ');
+
+export function useContent() {
+    return usePage().props.content;
+}
 
 export function useCafeDetails() {
     const { sh_variabel = [] } = usePage().props;
