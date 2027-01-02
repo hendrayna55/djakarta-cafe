@@ -1,6 +1,7 @@
 # Dashboard
 bisa diakses oleh semua role, tapi 
 - member dan staff tidak bisa melihat "Kafe sedang buka" dan atur landing page. 
+- saklar "Menerima pesanan" (status_order) bisa dipakai superadmin, admin, dan staff
 - member tidak bisa melihat pesanan menunggu konfirmasi dan card data, hanya bisa melihat Menu per kategori dan Menu terbaru tanpa kelola menu
 
 # Pesanan

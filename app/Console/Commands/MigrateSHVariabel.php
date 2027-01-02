@@ -197,6 +197,12 @@ class MigrateSHVariabel extends Command
                 "value" => 1,
             ],
             [
+                'name' => 'Status Order',
+                "code" => "status_order",
+                "type" => 2,
+                "value" => 1,
+            ],
+            [
                 'name' => 'Jam Operasional',
                 "code" => "jam_operasional",
                 "type" => 2,

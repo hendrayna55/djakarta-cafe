@@ -50,6 +50,10 @@ class AppSettings
                     ['value' => '1', 'label' => 'Buka'],
                     ['value' => '0', 'label' => 'Tutup'],
                 ]),
+                self::field('status_order', 'Status pesanan', 'select', '1', ['required', 'in:0,1'], options: [
+                    ['value' => '1', 'label' => 'Menerima pesanan'],
+                    ['value' => '0', 'label' => 'Tidak menerima pesanan'],
+                ]),
                 self::field('jam_operasional', 'Jam operasional', 'textarea'),
                 self::field('alamat', 'Alamat', 'textarea'),
                 self::field('link_peta_alamat', 'Link Google Maps', 'text', '', ['nullable', 'url:http,https']),
@@ -78,6 +82,14 @@ class AppSettings
         $stored = SHVariabel::whereIn('code', array_keys($defaults))->pluck('value', 'code')->all();
 
         return array_merge($defaults, $stored);
+    }
+
+    /** Pelanggan hanya bisa memesan saat kafe buka dan sedang menerima pesanan. */
+    public static function acceptsOrders(): bool
+    {
+        $values = self::values();
+
+        return $values['status_open'] === '1' && $values['status_order'] === '1';
     }
 
     /** Isian teks yang variabelnya bertipe 1, sehingga memakai editor teks. */

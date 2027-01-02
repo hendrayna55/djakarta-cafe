@@ -3,7 +3,14 @@ import { formatPrice } from '@/Data/FrontEnd/menuData';
 import CartLine from './CartLine';
 import CheckoutForm from './CheckoutForm';
 
-export default function Cart({ items, total, existingOrder, onEdit, onChangeQuantity }) {
+export default function Cart({
+    items,
+    total,
+    existingOrder,
+    onEdit,
+    onChangeQuantity,
+    onOrderClosed,
+}) {
     const count = items.reduce((sum, item) => sum + item.quantity, 0);
 
     return (
@@ -59,7 +66,11 @@ export default function Cart({ items, total, existingOrder, onEdit, onChangeQuan
                     <span>Total</span>
                     <output aria-live="polite">{formatPrice(total)}</output>
                 </div>
-                <CheckoutForm items={items} existingOrder={existingOrder} />
+                <CheckoutForm
+                    items={items}
+                    existingOrder={existingOrder}
+                    onOrderClosed={onOrderClosed}
+                />
                 {!existingOrder && (
                     <Link
                         href={route('order.track')}

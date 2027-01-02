@@ -26,6 +26,7 @@ class DashboardController extends Controller
 
         $user = $request->user();
         $isStaff = $user->hasAccess(User::ROLE_STAFF);
+        $settings = AppSettings::values();
 
         // null berarti bagian tersebut tidak boleh dilihat oleh role ini
         return Inertia::render('Portal/Dashboard', [
@@ -51,9 +52,24 @@ class DashboardController extends Controller
                     'image' => Uploads::url($product->image),
                 ]),
             'isOpen' => $user->hasAccess(User::ROLE_ADMIN)
-                ? AppSettings::values()['status_open'] === '1'
+                ? $settings['status_open'] === '1'
+                : null,
+            'orderStatus' => $isStaff
+                ? [
+                    'enabled' => $settings['status_order'] === '1',
+                    'cafeOpen' => $settings['status_open'] === '1',
+                ]
                 : null,
         ]);
+    }
+
+    public function updateOrderStatus(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['accepts_orders' => ['required', 'boolean']]);
+
+        AppSettings::save('status_order', $data['accepts_orders'] ? '1' : '0', $request->user()->id);
+
+        return back();
     }
 
     public function updateStatus(Request $request): RedirectResponse

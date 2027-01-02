@@ -25,7 +25,7 @@ function Field({ label, error, children }) {
     );
 }
 
-export default function CheckoutForm({ items, existingOrder }) {
+export default function CheckoutForm({ items, existingOrder, onOrderClosed }) {
     const { auth } = usePage().props;
     const form = useForm({
         type: 'dine_in',
@@ -53,7 +53,11 @@ export default function CheckoutForm({ items, existingOrder }) {
             existingOrder
                 ? route('order.items.store', existingOrder.token)
                 : route('order.store'),
-            { preserveScroll: 'errors' },
+            {
+                preserveScroll: 'errors',
+                // Status terima order hanya diputuskan server, karena bisa berubah kapan saja
+                onError: (errors) => errors.closed && onOrderClosed(),
+            },
         );
     };
 

@@ -1,1 +1,0 @@
-import{b as r}from"./app-BKGFBFJh.js";const n={categories:[],menuItems:[]};function c(){const{categories:e,menuItems:t}=r().props.content??n;return{menuItems:t,categories:[{id:"all",label:"Semua Menu"},...e]}}const o=new Intl.NumberFormat("ja-JP",{style:"currency",currency:"JPY"});function u(e){return o.format(e)}export{u as f,c as u};

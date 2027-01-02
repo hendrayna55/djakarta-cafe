@@ -63,6 +63,7 @@ Route::prefix('portal')->middleware('auth')->name('portal.')->group(function () 
     })->name('portal');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('index');
     Route::patch('/status', [DashboardController::class, 'updateStatus'])->name('status')->middleware('admin');
+    Route::patch('/order-status', [DashboardController::class, 'updateOrderStatus'])->name('order-status')->middleware('staff');
 
     Route::prefix('profile')->name('profile.')->controller(ProfileController::class)->group(function () {
         Route::get('/', 'edit')->name('edit');

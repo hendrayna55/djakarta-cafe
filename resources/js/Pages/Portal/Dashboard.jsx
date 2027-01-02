@@ -12,7 +12,31 @@ const statCards = [
     { key: 'posts', label: 'Artikel', icon: 'fa-newspaper' },
 ];
 
-export default function Dashboard({ stats, categories, latestProducts, isOpen, pendingOrders }) {
+function StatusSwitch({ checked, onToggle, children }) {
+    return (
+        <button
+            type="button"
+            role="switch"
+            aria-checked={checked}
+            onClick={onToggle}
+            className="flex items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-5 text-sm font-semibold transition hover:bg-white/20"
+        >
+            <span className={`flex h-7 w-12 rounded-full p-1 transition ${checked ? 'bg-emerald-500' : 'bg-stone-500'}`}>
+                <span className={`h-5 w-5 rounded-full bg-white transition ${checked ? 'translate-x-5' : ''}`} />
+            </span>
+            {children}
+        </button>
+    );
+}
+
+export default function Dashboard({
+    stats,
+    categories,
+    latestProducts,
+    isOpen,
+    orderStatus,
+    pendingOrders,
+}) {
     const { auth } = usePage().props;
     const { showAlert } = useAlert();
     const largestCategory = Math.max(1, ...categories.map((category) => category.products_count));
@@ -31,6 +55,23 @@ export default function Dashboard({ stats, categories, latestProducts, isOpen, p
         );
     };
 
+    const toggleOrderStatus = () => {
+        router.patch(
+            route('portal.order-status'),
+            { accepts_orders: !orderStatus.enabled },
+            {
+                preserveScroll: true,
+                onSuccess: () =>
+                    showAlert(
+                        orderStatus.enabled
+                            ? 'Penerimaan pesanan dihentikan.'
+                            : 'Penerimaan pesanan diaktifkan.',
+                        { type: 'success' },
+                    ),
+            },
+        );
+    };
+
     return (
         <PortalLayout title="Dashboard">
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cafe-primary to-cafe-primary-dark p-7 text-white sm:p-9">
@@ -42,23 +83,26 @@ export default function Dashboard({ stats, categories, latestProducts, isOpen, p
                     Selamat datang kembali
                 </p>
                 <h2 className={`${heading} mt-1 text-3xl`}>{auth.user.name}</h2>
-                {isOpen !== null && (
+                {orderStatus !== null && (
                     <div className="mt-6 flex flex-wrap items-center gap-4">
-                        <button
-                            type="button"
-                            role="switch"
-                            aria-checked={isOpen}
-                            onClick={toggleStatus}
-                            className="flex items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-5 text-sm font-semibold transition hover:bg-white/20"
-                        >
-                            <span className={`flex h-7 w-12 rounded-full p-1 transition ${isOpen ? 'bg-emerald-500' : 'bg-stone-500'}`}>
-                                <span className={`h-5 w-5 rounded-full bg-white transition ${isOpen ? 'translate-x-5' : ''}`} />
-                            </span>
-                            Kafe sedang {isOpen ? 'buka' : 'tutup'}
-                        </button>
-                        <Link href={route('portal.settings.application')} className="text-sm font-semibold text-cafe-tan hover:text-white">
-                            Atur isi landing page <i className="fas fa-arrow-right ml-1" aria-hidden="true" />
-                        </Link>
+                        {isOpen !== null && (
+                            <StatusSwitch checked={isOpen} onToggle={toggleStatus}>
+                                Kafe sedang {isOpen ? 'buka' : 'tutup'}
+                            </StatusSwitch>
+                        )}
+                        <StatusSwitch checked={orderStatus.enabled} onToggle={toggleOrderStatus}>
+                            {orderStatus.enabled ? 'Menerima pesanan' : 'Tidak menerima pesanan'}
+                        </StatusSwitch>
+                        {isOpen !== null && (
+                            <Link href={route('portal.settings.application')} className="text-sm font-semibold text-cafe-tan hover:text-white">
+                                Atur isi landing page <i className="fas fa-arrow-right ml-1" aria-hidden="true" />
+                            </Link>
+                        )}
+                        {orderStatus.enabled && !orderStatus.cafeOpen && (
+                            <p className="w-full text-xs text-cafe-tan">
+                                Kafe sedang tutup, jadi pelanggan belum bisa memesan.
+                            </p>
+                        )}
                     </div>
                 )}
             </section>

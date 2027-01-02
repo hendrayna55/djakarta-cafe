@@ -4,16 +4,18 @@ import { useHome } from '@/Contexts/FrontEnd/HomeContext';
 import { useMenuData } from '@/Data/FrontEnd/menuData';
 import { container } from '@/Layouts/FrontEnd/container';
 import Cart from './Cart';
+import OrderClosedModal from './OrderClosedModal';
 import ProductCatalog from './ProductCatalog';
 import ProductModal from './ProductModal';
 
-export default function OrderContent({ productId, existingOrder }) {
+export default function OrderContent({ productId, existingOrder, acceptingOrders }) {
     const { menuItems } = useMenuData();
     const { setCartCount } = useHome();
     // Baris keranjang: satu per kombinasi produk, varian, dan catatan
     const [lines, setLines] = useState([]);
     const [openProductId, setOpenProductId] = useState(productId);
     const nextKey = useRef(0);
+    const [closedNoticeOpen, setClosedNoticeOpen] = useState(!acceptingOrders);
 
     const items = lines.flatMap((line) => {
         const product = menuItems.find((menu) => menu.id === line.productId);
@@ -59,6 +61,16 @@ export default function OrderContent({ productId, existingOrder }) {
     return (
         <div id="hero" className="bg-cafe-surface pb-20 pt-10 dark:bg-cafe-dark">
             <div className={container}>
+                {!acceptingOrders && (
+                    <p
+                        role="status"
+                        className="mb-8 rounded-2xl border border-cafe-secondary/40 bg-white px-5 py-4 text-sm font-semibold text-cafe-secondary-dark dark:bg-cafe-dark-card dark:text-cafe-secondary-light"
+                    >
+                        <i className="fas fa-info-circle mr-2" aria-hidden="true" />
+                        Cafe sedang tidak menerima pesanan. Anda tetap bisa melihat menu.
+                    </p>
+                )}
+
                 {existingOrder && (
                     <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cafe-border bg-cafe-selection px-5 py-4 text-sm text-cafe-primary dark:border-cafe-dark-border dark:bg-cafe-dark-selection dark:text-cafe-dark-text">
                         <p>
@@ -86,11 +98,18 @@ export default function OrderContent({ productId, existingOrder }) {
                         existingOrder={existingOrder}
                         onEdit={setOpenProductId}
                         onChangeQuantity={changeQuantity}
+                        onOrderClosed={() => setClosedNoticeOpen(true)}
                     />
                 </div>
             </div>
 
-            {openProduct && (
+            <OrderClosedModal
+                open={closedNoticeOpen}
+                onClose={() => setClosedNoticeOpen(false)}
+            />
+
+            {/* Ditahan agar popup produk tidak menumpuk di atas pemberitahuan */}
+            {openProduct && !closedNoticeOpen && (
                 <ProductModal
                     key={openProduct.id}
                     product={openProduct}

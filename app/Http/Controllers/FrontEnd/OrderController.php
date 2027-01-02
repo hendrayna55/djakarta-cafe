@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\ProductRating;
+use App\Support\AppSettings;
 use App\Support\LandingContent;
 use App\Support\OrderFlow;
 use App\Support\OrderMailer;
@@ -26,11 +27,14 @@ class OrderController extends Controller
         return inertia('FrontEnd/Order/Order', [
             'content' => LandingContent::get(),
             'productId' => $request->integer('product') ?: null,
+            'acceptingOrders' => AppSettings::acceptsOrders(),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        $this->ensureAcceptingOrders();
+
         $data = $request->validate([
             'type' => ['required', 'in:dine_in,take_away'],
             'customer_name' => ['required', 'string', 'max:100'],
@@ -124,11 +128,14 @@ class OrderController extends Controller
         return inertia('FrontEnd/Order/Order', [
             'content' => LandingContent::get(),
             'existingOrder' => ['token' => $token, 'code' => $order->code],
+            'acceptingOrders' => AppSettings::acceptsOrders(),
         ]);
     }
 
     public function addItems(Request $request, string $token): RedirectResponse
     {
+        $this->ensureAcceptingOrders();
+
         $data = $request->validate($this->itemRules());
 
         OrderFlow::addItems($this->findByToken($token), $data['items']);
@@ -157,6 +164,15 @@ class OrderController extends Controller
     public function receipt(string $token): View
     {
         return OrderReceipt::view($this->findByToken($token));
+    }
+
+    private function ensureAcceptingOrders(): void
+    {
+        if (! AppSettings::acceptsOrders()) {
+            throw ValidationException::withMessages([
+                'closed' => 'Cafe sedang tidak menerima pesanan.',
+            ]);
+        }
     }
 
     private function findByToken(string $token): Order
